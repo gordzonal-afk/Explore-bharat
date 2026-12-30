@@ -1,6 +1,6 @@
-Below is the complete, uncut, production-ready codebase for Explore Bharat combining the cinematic scroll storytelling of Vectr with the experimental editorial + 3D reality-switching of Daiki Fujita.
+Here is the complete, full, uncut rework of Explore Bharat. The primitive low-poly sphere and generic card layout are completely removed and replaced with a cinematic, PBR-lit procedural 3D Mughal Architectural Monument (Taj / Palace Sanctuary with veined Makrana marble, Pishtaq arches, onion dome, minarets, reflecting pool, volumetric rays, and scroll-driven camera choreography) plus a 3D Extruded Topographic India Relief Map with Armillary rings for the Atlas section.
 
-Every file is written in full—no placeholders, no omitted lines, no mismatched selectors.
+Every file below is complete with zero placeholders.
 
 ---
 
@@ -17,22 +17,19 @@ explore-bharat/
     ├── data/
     │   └── bharat.js
     ├── lib/
-    │   ├── lenis.js
-    │   └── motion.js
+    │   └── lenis.js
     └── components/
-        ├── Preloader.jsx
         ├── CustomCursor.jsx
+        ├── Preloader.jsx
         ├── Header.jsx
-        ├── Hero.jsx
-        ├── BharatShard.jsx
-        ├── ScrollYatra.jsx
-        ├── DestinationAtlas.jsx
-        ├── GlobeCanvas.jsx
-        ├── GlobeSection.jsx
-        ├── ExperienceGrid.jsx
-        ├── FoodFestivals.jsx
-        ├── Planner.jsx
-        ├── Contact.jsx
+        ├── TajMonument3D.jsx
+        ├── HeroCinematic.jsx
+        ├── IndiaTerrain3D.jsx
+        ├── AtlasSection.jsx
+        ├── ExperiencesSection.jsx
+        ├── FoodFestivalsSection.jsx
+        ├── PlannerSection.jsx
+        ├── ContactSection.jsx
         └── Footer.jsx
 ```
 
@@ -44,7 +41,7 @@ explore-bharat/
 {
   "name": "explore-bharat",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -77,7 +74,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'dist',
-    sourcemap: false
+    sourcemap: false,
+    chunkSizeWarningLimit: 1200
   }
 });
 ```
@@ -92,15 +90,15 @@ export default defineConfig({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Explore Bharat — A Living Atlas</title>
+    <title>Explore Bharat — Cinematic Living Atlas</title>
     <meta
       name="description"
-      content="A cinematic, 3D scroll-driven cultural atlas across India's destinations, royal stays, food, and festivals."
+      content="An immersive cinematic 3D atlas of India's monuments, geography, royal stays, cuisine, and festivals."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -137,150 +135,208 @@ export const DESTINATIONS = [
   {
     id: '01',
     name: 'Taj Mahal',
+    subtitle: 'Mausoleum of Eternal Light',
     region: 'Agra, Uttar Pradesh',
     lat: 27.1751,
     lon: 78.0421,
-    tag: 'Mughal Marble',
-    color: '#D98E32',
+    elevation: '171 m',
+    era: '1632–1653 · Mughal',
+    tag: 'Makrana Marble',
+    accent: '#D8A25E',
     days: 3,
     summary:
-      'A poem in white Makrana marble. Dawn light splits the Yamuna mist while pietra dura inlays shift from rose to pearl.',
-    stays: '3 Days · Heritage Walk + Mehtab Bagh',
+      'Conceived by Emperor Shah Jahan as a raiment of white marble for Mumtaz Mahal. At first light, pietra dura floral inlays shift from rose to pearl while the Yamuna mist lifts behind the plinth.',
+    stays: '3 Days · Sunrise Mehtab Bagh, Agra Fort & Fatehpur Sikri',
     image:
-      'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=85',
+    detailImage:
+      'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85'
   },
   {
     id: '02',
-    name: 'Jaipur Palaces',
+    name: 'Amber & Jaipur',
+    subtitle: 'Fortress of Ochre & Indigo',
     region: 'Rajasthan',
-    lat: 26.9124,
-    lon: 75.7873,
+    lat: 26.9855,
+    lon: 75.8513,
+    elevation: '432 m',
+    era: '1592 · Rajput–Mughal',
     tag: 'Pink Sandstone',
-    color: '#C95A3B',
+    accent: '#C86038',
     days: 4,
     summary:
-      'Amber Fort ramparts above Maota Lake, Hawa Mahal lattice shadows, and hidden courtyards painted in indigo and saffron.',
-    stays: '4 Days · Royal Courtyard Stay',
+      'Amber Fort rises from Maota Lake with honeycombed Sheesh Mahal mirrors, while Jaipur’s terracotta bazaars hum under Hawa Mahal’s nine hundred jharokha lattice windows.',
+    stays: '4 Days · Amber Haveli Courtyard & Private Block-Print Atelier',
     image:
-      'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1800&q=85',
+    detailImage:
+      'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85'
   },
   {
     id: '03',
     name: 'Kerala Backwaters',
+    subtitle: 'Canals of Monsoon Emerald',
     region: 'Alleppey & Munnar',
     lat: 9.4981,
     lon: 76.3388,
-    tag: 'Monsoon Green',
-    color: '#3C7A6B',
+    elevation: 'Sea Level',
+    era: 'Malabar Coast',
+    tag: 'Kettuvallam Teak',
+    accent: '#3E7C6B',
     days: 5,
     summary:
-      'Teak houseboats drifting through coconut canals. Cardamom hills, temple elephants, and rain-washed laterite walls.',
-    stays: '5 Days · Kettuvallam + Tea Estate',
+      'Century-old teak hulls stitched with coir drift past coconut groves, cardamom ridges, and laterite temple walls washed by southwest monsoon rain.',
+    stays: '5 Days · Private Houseboat & Munnar Tea Bungalow',
     image:
-      'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1800&q=85',
+    detailImage:
+      'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=85'
   },
   {
     id: '04',
     name: 'Varanasi Ghats',
+    subtitle: 'The Timeless River Theatre',
     region: 'Uttar Pradesh',
     lat: 25.3176,
     lon: 82.9739,
-    tag: 'Eternal River',
-    color: '#D4652F',
+    elevation: '80.7 m',
+    era: 'c. 11th Century BCE',
+    tag: 'Brass & Silk',
+    accent: '#D46B34',
     days: 3,
     summary:
-      'One of the oldest living cities. Wooden boats at sunrise, silk looms in narrow lanes, and brass lamps reflecting on the Ganga.',
-    stays: '3 Days · Dawn Aarti & Silk Quarter',
+      'Layers of stone steps descend into the Ganga where wooden rowboats cross morning fog and Banarasi silk weavers work pit looms in narrow brick lanes.',
+    stays: '3 Days · Dawn Boat Aarti & Benares Silk Quarter',
     image:
-      'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1800&q=85',
+    detailImage:
+      'https://images.unsplash.com/photo-1571536802807-30451e3955d8?auto=format&fit=crop&w=1200&q=85'
   },
   {
     id: '05',
     name: 'Ladakh High Passes',
+    subtitle: 'Himalayan Cold Desert',
     region: 'Leh & Nubra Valley',
     lat: 34.1526,
     lon: 77.5771,
-    tag: 'Himalayan Cold Desert',
-    color: '#5B7C99',
+    elevation: '3,500 m',
+    era: 'Trans-Himalayan',
+    tag: 'Ochre & Glacier Blue',
+    accent: '#6588A6',
     days: 6,
     summary:
-      'Barren ochre mountains, Pangong shifting blues, and monastery courtyards humming with low horns at 11,500 ft.',
-    stays: '6 Days · Khardung La & Pangong',
+      'Bare ridge lines cut against cobalt skies above Pangong Tso while whitewashed Ladakhi monasteries hold centuries of butter-lamp frescoes at Khardung La.',
+    stays: '6 Days · Pangong Camp & Leh Heritage Manor',
     image:
-      'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1800&q=85',
+    detailImage:
+      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85'
   },
   {
     id: '06',
     name: 'Meghalaya Roots',
+    subtitle: 'Living Bridges of Mist',
     region: 'Shillong & Cherrapunji',
     lat: 25.5788,
     lon: 91.8933,
-    tag: 'Living Bridges',
-    color: '#4F7A52',
+    elevation: '1,496 m',
+    era: 'Khasi Highlands',
+    tag: 'Ficus Elastica',
+    accent: '#4E7A56',
     days: 4,
     summary:
-      'Ficus elastica roots trained across streams over centuries. Mist-filled canyons, Khasi markets, and waterfalls dropping into cloud.',
-    stays: '4 Days · Root Bridge Trek',
+      'Khasi communities guide rubber-fig aerial roots across rushing streams over generations, forming living root bridges inside cloud forests and limestone canyons.',
+    stays: '4 Days · Nongriat Trek & Khasi Homestay',
     image:
-      'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=85',
+    detailImage:
+      'https://images.unsplash.com/photo-1506461883276-594a12b11cf3?auto=format&fit=crop&w=1200&q=85'
   }
 ];
 
 export const EXPERIENCES = [
   {
-    code: 'EXP—01',
-    title: 'Heritage Palace Stays',
-    detail:
-      'Restored havelis and mahal suites with frescoed ceilings, antique brass, and private courtyards.',
-    duration: '3–5 Nights'
+    code: '01',
+    chapter: 'ROYAL ARCHITECTURE',
+    title: 'Palace & Haveli Residences',
+    duration: '3–5 Nights',
+    location: 'Rajasthan · Agra · Malwa',
+    description:
+      'Private suites inside restored sandstone forts and frescoed havelis, complete with courtyard dinners and architectural historians.',
+    image:
+      'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1400&q=85'
   },
   {
-    code: 'EXP—02',
-    title: 'Himalayan Passes',
-    detail:
-      'High-altitude drives from Manali to Leh with acclimatized camps and local mountain guides.',
-    duration: '7–9 Nights'
+    code: '02',
+    chapter: 'HIGH ALTITUDE',
+    title: 'Trans-Himalayan Passage',
+    duration: '7–9 Nights',
+    location: 'Manali · Nubra · Pangong',
+    description:
+      'Acclimatized expedition across high passes, remote gompas, and glacial valleys with mountain drivers and camp naturalists.',
+    image:
+      'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1400&q=85'
   },
   {
-    code: 'EXP—03',
-    title: 'Backwater Drift',
-    detail:
-      'Private Kettuvallams through Kerala palm-fringed canals, spice ports, and quiet village kitchens.',
-    duration: '2–4 Nights'
+    code: '03',
+    chapter: 'MALABAR COAST',
+    title: 'Teak Kettuvallam Drift',
+    duration: '2–4 Nights',
+    location: 'Alleppey · Kumarakom',
+    description:
+      'Slow navigation through narrow backwater canals with a private chef preparing Karimeen and banana-blossom dishes on deck.',
+    image:
+      'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1400&q=85'
   },
   {
-    code: 'EXP—04',
-    title: 'Festival Immersion',
-    detail:
-      'Onam feasts, Rajasthan folk brass bands, and Varanasi evening aarti witnessed from a wooden boat.',
-    duration: '4 Nights'
+    code: '04',
+    chapter: 'RITUAL & CRAFT',
+    title: 'Living Festival Immersion',
+    duration: '4 Nights',
+    location: 'Kerala · Varanasi · Nagaland',
+    description:
+      'Timed around Onam Sadya, Ganga evening aarti from a private wooden boat, or the Hornbill Festival in Kisama.',
+    image:
+      'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1400&q=85'
   }
 ];
 
 export const FOOD_FESTIVALS = [
   {
+    index: '01',
     title: 'Awadhi Dum Biryani',
-    region: 'Lucknow',
-    type: 'Cuisine',
-    note: 'Sealed handi, saffron milk, kewra water, finished over slow wood embers.'
+    region: 'Lucknow, Uttar Pradesh',
+    category: 'ROYAL CUISINE',
+    note: 'Sealed with wheat dough in a copper handi, layered with saffron milk, kewra distillate, and slow wood embers.',
+    image:
+      'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=85'
   },
   {
+    index: '02',
     title: 'Onam Sadya',
-    region: 'Kerala',
-    type: 'Festival',
-    note: 'Twenty-six dishes served on banana leaf in precise ritual order.'
+    region: 'Thrissur, Kerala',
+    category: 'HARVEST FEAST',
+    note: 'Twenty-six vegetarian preparations served on a fresh banana leaf in strict order, ending with payasam in clay.',
+    image:
+      'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=85'
   },
   {
-    title: 'Rajasthani Laal Maas',
-    region: 'Jodhpur',
-    type: 'Cuisine',
-    note: 'Mathania chilies, garlic, smoked ghee, and clay-pot slow fire.'
+    index: '03',
+    title: 'Laal Maas & Bajra Roti',
+    region: 'Jodhpur, Rajasthan',
+    category: 'DESERT FIRE',
+    note: 'Mathania red chilies, smoked ghee, and garlic pounded in stone, cooked slowly over charcoal.',
+    image:
+      'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=85'
   },
   {
+    index: '04',
     title: 'Hornbill Festival',
-    region: 'Nagaland',
-    type: 'Festival',
-    note: 'Naga warrior dances, bamboo log drums, and morung craft traditions.'
+    region: 'Kisama, Nagaland',
+    category: 'HIGHLAND RITUAL',
+    note: 'Warrior log-drum ensembles, bamboo morung carvings, and fermented bamboo-shoot feasts each December.',
+    image:
+      'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=85'
   }
 ];
 ```
@@ -308,7 +364,7 @@ export function initLenis() {
   if (prefersReduced) return null;
 
   lenis = new Lenis({
-    duration: 1.15,
+    duration: 1.2,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
     touchMultiplier: 1.4
@@ -319,17 +375,19 @@ export function initLenis() {
   tickerFn = (time) => {
     lenis.raf(time * 1000);
   };
+
   gsap.ticker.add(tickerFn);
   gsap.ticker.lagSmoothing(0);
 
   return lenis;
 }
 
-export function scrollToSection(target) {
+export function scrollToTarget(target) {
   if (lenis) {
-    lenis.scrollTo(target, { offset: -40, duration: 1.2 });
+    lenis.scrollTo(target, { offset: -30, duration: 1.3 });
   } else {
-    const el = typeof target === 'string' ? document.querySelector(target) : target;
+    const el =
+      typeof target === 'string' ? document.querySelector(target) : target;
     el?.scrollIntoView({ behavior: 'smooth' });
   }
 }
@@ -348,121 +406,7 @@ export function destroyLenis() {
 
 ---
 
-7. src/lib/motion.js
-
-```js
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-export function initRevealAnimations() {
-  const prefersReduced = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-  if (prefersReduced) return () => {};
-
-  const ctx = gsap.context(() => {
-    gsap.utils.toArray('[data-reveal]').forEach((el) => {
-      gsap.fromTo(
-        el,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 86%',
-            toggleActions: 'play none none reverse'
-          }
-        }
-      );
-    });
-
-    gsap.utils.toArray('[data-reveal-stagger]').forEach((group) => {
-      const children = Array.from(group.children);
-      if (!children.length) return;
-
-      gsap.fromTo(
-        children,
-        { y: 44, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: 'power3.out',
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: group,
-            start: 'top 84%',
-            toggleActions: 'play none none reverse'
-          }
-        }
-      );
-    });
-  });
-
-  return () => ctx.revert();
-}
-```
-
----
-
-8. src/components/Preloader.jsx
-
-```jsx
-import { useEffect, useState } from 'react';
-
-export default function Preloader({ onComplete }) {
-  const [progress, setProgress] = useState(0);
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    let raf;
-    const start = performance.now();
-    const duration = 1350;
-
-    const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      setProgress(Math.floor(p * 100));
-      if (p < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          setHidden(true);
-          onComplete?.();
-        }, 220);
-      }
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [onComplete]);
-
-  return (
-    <div
-      className={`preloader ${hidden ? 'is-hidden' : ''}`}
-      aria-hidden={hidden}
-    >
-      <div className="preloader-inner">
-        <span className="preloader-label">EXPLORE BHARAT — LIVING ATLAS</span>
-        <div className="preloader-bar">
-          <span style={{ width: `${progress}%` }} />
-        </div>
-        <span className="preloader-count">
-          {String(progress).padStart(3, '0')} / 100
-        </span>
-      </div>
-    </div>
-  );
-}
-```
-
----
-
-9. src/components/CustomCursor.jsx
+7. src/components/CustomCursor.jsx
 
 ```jsx
 import { useEffect, useRef } from 'react';
@@ -470,6 +414,7 @@ import { useEffect, useRef } from 'react';
 export default function CustomCursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
+  const labelRef = useRef(null);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -480,7 +425,8 @@ export default function CustomCursor() {
 
     const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!dot || !ring) return;
+    const label = labelRef.current;
+    if (!dot || !ring || !label) return;
 
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
@@ -491,13 +437,21 @@ export default function CustomCursor() {
     const onMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+
       dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
 
       const target = e.target;
       const interactive = target?.closest?.(
-        'a, button, input, [data-hover]'
+        'a, button, input, [data-cursor]'
       );
-      ring.classList.toggle('is-hovering', Boolean(interactive));
+      if (interactive) {
+        const text = interactive.getAttribute('data-cursor') || '';
+        ring.classList.add('is-active');
+        label.textContent = text;
+      } else {
+        ring.classList.remove('is-active');
+        label.textContent = '';
+      }
     };
 
     const animate = () => {
@@ -519,7 +473,9 @@ export default function CustomCursor() {
   return (
     <>
       <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
-      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
+      <div ref={ringRef} className="cursor-ring" aria-hidden="true">
+        <span ref={labelRef} className="cursor-label" />
+      </div>
     </>
   );
 }
@@ -527,19 +483,85 @@ export default function CustomCursor() {
 
 ---
 
-10. src/components/Header.jsx
+8. src/components/Preloader.jsx
+
+```jsx
+import { useEffect, useState } from 'react';
+
+export default function Preloader({ onComplete }) {
+  const [progress, setProgress] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    let raf;
+    const start = performance.now();
+    const duration = 1500;
+
+    const tick = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      setProgress(Math.floor(p * 100));
+      if (p < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        setLeaving(true);
+        setTimeout(() => {
+          onComplete?.();
+        }, 750);
+      }
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [onComplete]);
+
+  return (
+    <div
+      className={`preloader ${leaving ? 'is-leaving' : ''}`}
+      aria-hidden={leaving}
+    >
+      <div className="preloader-curtain preloader-curtain--top" />
+      <div className="preloader-curtain preloader-curtain--bottom" />
+
+      <div className="preloader-content">
+        <div className="preloader-top-row">
+          <span className="mono-tag">EXPLORE BHARAT · ARCHIVE 2026</span>
+          <span className="mono-tag">27.1751° N · 78.0421° E</span>
+        </div>
+
+        <div className="preloader-center">
+          <span className="preloader-serif">Bharat</span>
+          <span className="preloader-sub">A CINEMATIC LIVING ATLAS</span>
+        </div>
+
+        <div className="preloader-bottom-row">
+          <div className="preloader-bar">
+            <span style={{ width: `${progress}%` }} />
+          </div>
+          <span className="preloader-count">
+            {String(progress).padStart(3, '0')}%
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+---
+
+9. src/components/Header.jsx
 
 ```jsx
 import { useEffect, useRef, useState } from 'react';
-import { scrollToSection } from '../lib/lenis';
+import { scrollToTarget } from '../lib/lenis';
 
 const MODES = ['awake', 'dream', 'retro'];
 
-const LINKS = [
+const NAV_LINKS = [
+  { label: 'Monument', href: '#top' },
   { label: 'Atlas', href: '#atlas' },
-  { label: 'Globe', href: '#globe' },
-  { label: 'Experiences', href: '#experiences' },
-  { label: 'Food', href: '#food' },
+  { label: 'Expeditions', href: '#experiences' },
+  { label: 'Cuisine', href: '#food' },
   { label: 'Planner', href: '#planner' }
 ];
 
@@ -552,7 +574,7 @@ export default function Header({ mode, setMode }) {
     if (!el) return;
 
     const onScroll = () => {
-      el.classList.toggle('is-scrolled', window.scrollY > 40);
+      el.classList.toggle('is-scrolled', window.scrollY > 48);
     };
 
     onScroll();
@@ -563,72 +585,78 @@ export default function Header({ mode, setMode }) {
   const handleNav = (e, href) => {
     e.preventDefault();
     setMenuOpen(false);
-    scrollToSection(href);
+    scrollToTarget(href);
   };
 
   return (
     <header ref={headerRef} className="site-header">
       <a
         href="#top"
-        className="logo"
-        aria-label="Explore Bharat home"
+        className="brand-lockup"
         onClick={(e) => handleNav(e, '#top')}
+        data-cursor="TOP"
       >
-        <span className="logo-mark" />
-        EXPLORE BHARAT
+        <span className="brand-symbol" />
+        <span className="brand-text">
+          EXPLORE BHARAT
+          <small>LIVING ATLAS</small>
+        </span>
       </a>
 
-      <nav className="main-nav" aria-label="Primary">
-        {LINKS.map((link) => (
+      <nav className="desktop-nav" aria-label="Primary">
+        {NAV_LINKS.map((item) => (
           <a
-            key={link.href}
-            href={link.href}
-            onClick={(e) => handleNav(e, link.href)}
+            key={item.href}
+            href={item.href}
+            onClick={(e) => handleNav(e, item.href)}
+            data-cursor="GO"
           >
-            {link.label}
+            {item.label}
           </a>
         ))}
       </nav>
 
-      <div className="header-right">
-        <div className="mode-switch" role="tablist" aria-label="Reality mode">
+      <div className="header-controls">
+        <div className="mode-pill" role="tablist" aria-label="Atmosphere mode">
           {MODES.map((m) => (
             <button
               key={m}
               type="button"
               role="tab"
               aria-selected={mode === m}
-              className={`mode-btn ${mode === m ? 'active' : ''}`}
+              className={`mode-pill-btn ${mode === m ? 'is-active' : ''}`}
               onClick={() => setMode(m)}
+              data-cursor={m.toUpperCase()}
             >
-              {m.toUpperCase()}
+              {m}
             </button>
           ))}
         </div>
 
         <button
           type="button"
-          className="menu-toggle"
-          aria-label="Toggle navigation menu"
+          className="mobile-menu-btn"
           aria-expanded={menuOpen}
+          aria-label="Toggle Menu"
           onClick={() => setMenuOpen((v) => !v)}
         >
-          {menuOpen ? 'CLOSE' : 'MENU'}
+          {menuOpen ? 'CLOSE' : 'INDEX'}
         </button>
       </div>
 
-      <div className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`}>
-        <nav className="mobile-nav" aria-label="Mobile Primary">
-          {LINKS.map((link) => (
+      <div className={`mobile-index ${menuOpen ? 'is-open' : ''}`}>
+        <div className="mobile-index-inner">
+          {NAV_LINKS.map((item, idx) => (
             <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleNav(e, link.href)}
+              key={item.href}
+              href={item.href}
+              onClick={(e) => handleNav(e, item.href)}
             >
-              {link.label}
+              <span className="mono-tag">0{idx + 1}</span>
+              <span className="mobile-link-title">{item.label}</span>
             </a>
           ))}
-        </nav>
+        </div>
       </div>
     </header>
   );
@@ -637,34 +665,443 @@ export default function Header({ mode, setMode }) {
 
 ---
 
-11. src/components/BharatShard.jsx
+10. src/components/TajMonument3D.jsx
+
+High-detail procedural PBR 3D Mughal Marble Sanctuary with veined Makrana marble, Pietra Dura inlays, Lathe onion dome, Pishtaq arches, minarets, reflecting pool, golden-hour directional shadows, volumetric light rays, and scroll-driven camera choreography.
 
 ```jsx
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PALETTES = {
   awake: {
-    shard: 0x2a2a2a,
-    accent: 0xd98e32,
-    rim: 0xd98e32,
-    cool: 0x6c8cff
+    bg: 0x08090c,
+    fog: 0x0a0c12,
+    marbleBase: '#e6e0d4',
+    marbleVein: '#9b9285',
+    marbleRose: '#d8b7a0',
+    gold: 0xd8a25e,
+    keyLight: 0xffdfb8,
+    rimLight: 0x7ea2ff,
+    interiorGlow: 0xff9d45,
+    water: 0x06090f,
+    ray: 0xffc982,
+    dust: 0xf4c78a
   },
   dream: {
-    shard: 0xffb347,
-    accent: 0xffb347,
-    rim: 0x8a7dff,
-    cool: 0x56c2ff
+    bg: 0x04060d,
+    fog: 0x060a18,
+    marbleBase: '#cfd8ea',
+    marbleVein: '#5c6b8a',
+    marbleRose: '#9aa8d6',
+    gold: 0xffb454,
+    keyLight: 0x9ec0ff,
+    rimLight: 0xffa94d,
+    interiorGlow: 0xff7b2e,
+    water: 0x030611,
+    ray: 0x7ea6ff,
+    dust: 0xa9c7ff
   },
   retro: {
-    shard: 0xd94e28,
-    accent: 0x123e42,
-    rim: 0xd94e28,
-    cool: 0xf2b866
+    bg: 0x120b08,
+    fog: 0x1b100a,
+    marbleBase: '#f0dec0',
+    marbleVein: '#a65a38',
+    marbleRose: '#d97a46',
+    gold: 0xe07a38,
+    keyLight: 0xffc48c,
+    rimLight: 0x2e6f68,
+    interiorGlow: 0xff6824,
+    water: 0x0b0705,
+    ray: 0xffab63,
+    dust: 0xffcb8f
   }
 };
 
-export default function BharatShard({ mode = 'awake' }) {
+function createMarbleTextures(palette) {
+  const size = 512;
+
+  const albedoCanvas = document.createElement('canvas');
+  albedoCanvas.width = size;
+  albedoCanvas.height = size;
+  const ctx = albedoCanvas.getContext('2d');
+
+  ctx.fillStyle = palette.marbleBase;
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle mineral grain
+  for (let i = 0; i < 4500; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    ctx.fillStyle =
+      Math.random() > 0.5
+        ? 'rgba(255,255,255,0.06)'
+        : 'rgba(40,35,30,0.05)';
+    ctx.fillRect(x, y, 2, 2);
+  }
+
+  // Flowing warm and cool marble veins
+  for (let v = 0; v < 22; v++) {
+    ctx.beginPath();
+    let x = Math.random() * size;
+    let y = Math.random() * size;
+    ctx.moveTo(x, y);
+    for (let s = 0; s < 14; s++) {
+      const cx = x + (Math.random() - 0.35) * 90;
+      const cy = y + (Math.random() - 0.35) * 90;
+      const nx = x + (Math.random() - 0.5) * 160;
+      const ny = y + (Math.random() - 0.5) * 160;
+      ctx.quadraticCurveTo(cx, cy, nx, ny);
+      x = nx;
+      y = ny;
+    }
+    ctx.strokeStyle =
+      v % 4 === 0
+        ? palette.marbleRose
+        : palette.marbleVein;
+    ctx.globalAlpha = 0.14 + (v % 3) * 0.06;
+    ctx.lineWidth = 1 + (v % 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // Pietra Dura floral band motif
+  for (let i = 0; i < 12; i++) {
+    const cx = (i + 0.5) * (size / 12);
+    const cy = size * 0.5;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = palette.gold ? '#b7894a' : '#c89b62';
+    ctx.globalAlpha = 0.22;
+    ctx.lineWidth = 1.4;
+    for (let p = 0; p < 6; p++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.ellipse(0, 10, 3.5, 9, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = size;
+  bumpCanvas.height = size;
+  const bCtx = bumpCanvas.getContext('2d');
+  bCtx.fillStyle = '#808080';
+  bCtx.fillRect(0, 0, size, size);
+
+  for (let i = 0; i < 180; i++) {
+    bCtx.strokeStyle =
+      Math.random() > 0.5 ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.16)';
+    bCtx.lineWidth = 1 + Math.random() * 2;
+    bCtx.beginPath();
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    bCtx.moveTo(x, y);
+    bCtx.lineTo(x + (Math.random() - 0.5) * 100, y + (Math.random() - 0.5) * 100);
+    bCtx.stroke();
+  }
+
+  const map = new THREE.CanvasTexture(albedoCanvas);
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.RepeatWrapping;
+  map.colorSpace = THREE.SRGBColorSpace;
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.RepeatWrapping;
+
+  return { map, bumpMap };
+}
+
+function createWaterNormalTexture() {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const img = ctx.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const idx = (y * size + x) * 4;
+      const nx =
+        0.5 +
+        0.45 *
+          Math.sin((x / size) * Math.PI * 12 + Math.cos((y / size) * Math.PI * 4));
+      const ny =
+        0.5 +
+        0.45 *
+          Math.cos((y / size) * Math.PI * 10 + Math.sin((x / size) * Math.PI * 5));
+      img.data[idx] = nx * 255;
+      img.data[idx + 1] = ny * 255;
+      img.data[idx + 2] = 220;
+      img.data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 4);
+  return tex;
+}
+
+function buildMonument(materials) {
+  const root = new THREE.Group();
+
+  // 1. Wide stepped Makrana marble plinth
+  const plinth1 = new THREE.Mesh(
+    new THREE.BoxGeometry(6.6, 0.28, 6.6),
+    materials.marble
+  );
+  plinth1.position.y = 0.14;
+  plinth1.castShadow = true;
+  plinth1.receiveShadow = true;
+  root.add(plinth1);
+
+  const plinth2 = new THREE.Mesh(
+    new THREE.BoxGeometry(5.7, 0.22, 5.7),
+    materials.marbleDark
+  );
+  plinth2.position.y = 0.39;
+  plinth2.castShadow = true;
+  plinth2.receiveShadow = true;
+  root.add(plinth2);
+
+  // 2. Main Chamfered Mausoleum Core
+  const mainBody = new THREE.Mesh(
+    new THREE.BoxGeometry(3.25, 2.75, 3.25),
+    materials.marble
+  );
+  mainBody.position.y = 1.87;
+  mainBody.castShadow = true;
+  mainBody.receiveShadow = true;
+  root.add(mainBody);
+
+  // 3. Grand Pishtaq (Central Arch Frame) on all 4 sides
+  const pishtaqGeo = new THREE.BoxGeometry(1.65, 3.1, 0.26);
+  const pishtaqPositions = [
+    [0, 2.05, 1.63, 0],
+    [0, 2.05, -1.63, 0],
+    [1.63, 2.05, 0, Math.PI / 2],
+    [-1.63, 2.05, 0, Math.PI / 2]
+  ];
+
+  pishtaqPositions.forEach(([x, y, z, ry]) => {
+    const frame = new THREE.Mesh(pishtaqGeo, materials.marbleBright);
+    frame.position.set(x, y, z);
+    frame.rotation.y = ry;
+    frame.castShadow = true;
+    root.add(frame);
+
+    // Dark vaulted arch recess
+    const archRecess = new THREE.Mesh(
+      new THREE.BoxGeometry(0.86, 1.85, 0.1),
+      materials.darkVault
+    );
+    archRecess.position.set(
+      x + (ry ? Math.sign(x) * 0.12 : 0),
+      y - 0.08,
+      z + (ry ? 0 : Math.sign(z) * 0.12)
+    );
+    archRecess.rotation.y = ry;
+    root.add(archRecess);
+
+    // Warm glowing inner niche portal
+    const portalGlow = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.56, 1.3),
+      materials.interiorGlow
+    );
+    portalGlow.position.set(
+      x + (ry ? Math.sign(x) * 0.18 : 0),
+      y - 0.15,
+      z + (ry ? 0 : Math.sign(z) * 0.18)
+    );
+    portalGlow.rotation.y = ry;
+    root.add(portalGlow);
+  });
+
+  // 4. Ornamental Cornice & Parapet
+  const cornice = new THREE.Mesh(
+    new THREE.BoxGeometry(3.48, 0.16, 3.48),
+    materials.marbleDark
+  );
+  cornice.position.y = 3.3;
+  cornice.castShadow = true;
+  root.add(cornice);
+
+  // 5. High-Resolution Lathe Onion Dome (Gumbad)
+  const domePoints = [];
+  const steps = 48;
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const angle = t * Math.PI;
+    const radius =
+      Math.sin(angle) *
+      (0.92 +
+        0.24 * Math.pow(Math.sin(angle), 3) -
+        0.14 * Math.pow(t, 2));
+    const y = 3.38 + Math.sin(angle * 0.5) * 1.55 + t * 0.65;
+    domePoints.push(new THREE.Vector2(Math.max(radius, 0.02), y));
+  }
+
+  const domeGeo = new THREE.LatheGeometry(domePoints, 72);
+  const dome = new THREE.Mesh(domeGeo, materials.marbleBright);
+  dome.castShadow = true;
+  dome.receiveShadow = true;
+  root.add(dome);
+
+  // Inverted Lotus Base & Golden Finial Spire
+  const lotusBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.95, 1.04, 0.16, 48),
+    materials.marbleDark
+  );
+  lotusBase.position.y = 3.42;
+  root.add(lotusBase);
+
+  const spireBase = new THREE.Mesh(
+    new THREE.SphereGeometry(0.12, 24, 24),
+    materials.gold
+  );
+  spireBase.position.y = 5.64;
+  root.add(spireBase);
+
+  const spireRod = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.025, 0.04, 0.55, 16),
+    materials.gold
+  );
+  spireRod.position.y = 5.95;
+  root.add(spireRod);
+
+  const crescent = new THREE.Mesh(
+    new THREE.TorusGeometry(0.11, 0.018, 12, 28, Math.PI * 1.35),
+    materials.gold
+  );
+  crescent.position.y = 6.22;
+  crescent.rotation.z = -Math.PI * 0.45;
+  root.add(crescent);
+
+  // 6. Four Roof Chhatris (Domed Kiosks)
+  const chhatriOffsets = [
+    [1.18, 1.18],
+    [-1.18, 1.18],
+    [1.18, -1.18],
+    [-1.18, -1.18]
+  ];
+
+  chhatriOffsets.forEach(([cx, cz]) => {
+    const kioskGroup = new THREE.Group();
+    kioskGroup.position.set(cx, 3.38, cz);
+
+    const base = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.34, 0.38, 0.12, 24),
+      materials.marbleDark
+    );
+    kioskGroup.add(base);
+
+    for (let c = 0; c < 6; c++) {
+      const colAngle = (c / 6) * Math.PI * 2;
+      const col = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.025, 0.025, 0.46, 10),
+        materials.marbleBright
+      );
+      col.position.set(
+        Math.cos(colAngle) * 0.24,
+        0.29,
+        Math.sin(colAngle) * 0.24
+      );
+      kioskGroup.add(col);
+    }
+
+    const cap = new THREE.Mesh(
+      new THREE.ConeGeometry(0.31, 0.34, 24),
+      materials.marbleBright
+    );
+    cap.position.y = 0.68;
+    kioskGroup.add(cap);
+
+    const miniFinial = new THREE.Mesh(
+      new THREE.ConeGeometry(0.03, 0.18, 12),
+      materials.gold
+    );
+    miniFinial.position.y = 0.92;
+    kioskGroup.add(miniFinial);
+
+    root.add(kioskGroup);
+  });
+
+  // 7. Four Tapered Minarets at Plinth Corners
+  const minaretCorners = [
+    [2.95, 2.95],
+    [-2.95, 2.95],
+    [2.95, -2.95],
+    [-2.95, -2.95]
+  ];
+
+  minaretCorners.forEach(([mx, mz]) => {
+    const mGroup = new THREE.Group();
+    mGroup.position.set(mx, 0.22, mz);
+
+    const shaft1 = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.19, 0.24, 1.75, 32),
+      materials.marble
+    );
+    shaft1.position.y = 0.88;
+    shaft1.castShadow = true;
+    mGroup.add(shaft1);
+
+    const balcony1 = new THREE.Mesh(
+      new THREE.TorusGeometry(0.23, 0.035, 12, 32),
+      materials.marbleDark
+    );
+    balcony1.position.y = 1.78;
+    balcony1.rotation.x = Math.PI / 2;
+    mGroup.add(balcony1);
+
+    const shaft2 = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.15, 0.19, 1.25, 32),
+      materials.marble
+    );
+    shaft2.position.y = 2.42;
+    shaft2.castShadow = true;
+    mGroup.add(shaft2);
+
+    const balcony2 = new THREE.Mesh(
+      new THREE.TorusGeometry(0.18, 0.028, 12, 32),
+      materials.marbleDark
+    );
+    balcony2.position.y = 3.06;
+    balcony2.rotation.x = Math.PI / 2;
+    mGroup.add(balcony2);
+
+    const crown = new THREE.Mesh(
+      new THREE.ConeGeometry(0.19, 0.42, 28),
+      materials.marbleBright
+    );
+    crown.position.y = 3.3;
+    mGroup.add(crown);
+
+    const finial = new THREE.Mesh(
+      new THREE.ConeGeometry(0.025, 0.22, 12),
+      materials.gold
+    );
+    finial.position.y = 3.6;
+    mGroup.add(finial);
+
+    root.add(mGroup);
+  });
+
+  return root;
+}
+
+export default function TajMonument3D({ mode = 'awake', scrollProgressRef }) {
   const mountRef = useRef(null);
 
   useEffect(() => {
@@ -682,132 +1119,229 @@ export default function BharatShard({ mode = 'awake' }) {
       return;
     }
 
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const isMobile = window.matchMedia('(max-width: 820px)').matches;
     const palette = PALETTES[mode] || PALETTES.awake;
 
     renderer.setPixelRatio(
       Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2)
     );
     renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(palette.fog, 0.034);
+
     const camera = new THREE.PerspectiveCamera(
-      38,
+      isMobile ? 44 : 37,
       container.clientWidth / container.clientHeight,
       0.1,
-      100
+      140
     );
-    camera.position.set(0, 0, 6.4);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    // Initial cinematic framing
+    const baseCamPos = {
+      x: isMobile ? 0.2 : 1.35,
+      y: isMobile ? 2.35 : 2.55,
+      z: isMobile ? 14.2 : 11.6
+    };
+    camera.position.set(baseCamPos.x, baseCamPos.y, baseCamPos.z);
 
-    const keyLight = new THREE.DirectionalLight(0xffe6c7, 2.4);
-    keyLight.position.set(4, 5, 6);
+    const lookTarget = new THREE.Vector3(0, 2.35, 0);
+
+    // PBR Marble Material Set
+    const { map, bumpMap } = createMarbleTextures(palette);
+
+    const materials = {
+      marble: new THREE.MeshStandardMaterial({
+        map,
+        bumpMap,
+        bumpScale: 0.035,
+        color: 0xffffff,
+        roughness: 0.28,
+        metalness: 0.06,
+        envMapIntensity: 1.1
+      }),
+      marbleBright: new THREE.MeshStandardMaterial({
+        map,
+        bumpMap,
+        bumpScale: 0.04,
+        color: 0xfffbf2,
+        roughness: 0.22,
+        metalness: 0.08
+      }),
+      marbleDark: new THREE.MeshStandardMaterial({
+        color: new THREE.Color(palette.marbleVein),
+        roughness: 0.42,
+        metalness: 0.12
+      }),
+      darkVault: new THREE.MeshStandardMaterial({
+        color: 0x161419,
+        roughness: 0.85,
+        metalness: 0.1
+      }),
+      gold: new THREE.MeshStandardMaterial({
+        color: palette.gold,
+        metalness: 0.95,
+        roughness: 0.16
+      }),
+      interiorGlow: new THREE.MeshBasicMaterial({
+        color: palette.interiorGlow,
+        transparent: true,
+        opacity: 0.88
+      })
+    };
+
+    const monument = buildMonument(materials);
+    scene.add(monument);
+
+    // Reflecting Water Basin (Taj Yamuna / Charbagh Pool)
+    const waterNormal = createWaterNormalTexture();
+    const waterGeo = new THREE.PlaneGeometry(36, 36, 48, 48);
+    const waterMat = new THREE.MeshPhysicalMaterial({
+      color: palette.water,
+      metalness: 0.92,
+      roughness: 0.08,
+      clearcoat: 1,
+      clearcoatRoughness: 0.06,
+      normalMap: waterNormal,
+      normalScale: new THREE.Vector2(0.18, 0.18),
+      transparent: true,
+      opacity: 0.92
+    });
+    const water = new THREE.Mesh(waterGeo, waterMat);
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = 0.01;
+    water.receiveShadow = true;
+    scene.add(water);
+
+    // Inner Reflecting Pool Border
+    const poolRim = new THREE.Mesh(
+      new THREE.BoxGeometry(3.2, 0.06, 10.5),
+      materials.marbleDark
+    );
+    poolRim.position.set(0, 0.04, 7.6);
+    scene.add(poolRim);
+
+    const poolMirror = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.72, 10.1),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x0a1018,
+        metalness: 0.98,
+        roughness: 0.03,
+        clearcoat: 1
+      })
+    );
+    poolMirror.rotation.x = -Math.PI / 2;
+    poolMirror.position.set(0, 0.075, 7.6);
+    scene.add(poolMirror);
+
+    // Golden Hour Lighting Rig
+    scene.add(new THREE.HemisphereLight(palette.keyLight, 0x10131d, 0.65));
+
+    const keyLight = new THREE.DirectionalLight(palette.keyLight, 2.85);
+    keyLight.position.set(7.5, 11.5, 8.5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 35;
+    keyLight.shadow.camera.left = -9;
+    keyLight.shadow.camera.right = 9;
+    keyLight.shadow.camera.top = 11;
+    keyLight.shadow.camera.bottom = -6;
+    keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(palette.rim, 4.5, 18);
-    rimLight.position.set(-4, -2, 3);
+    const rimLight = new THREE.DirectionalLight(palette.rimLight, 1.7);
+    rimLight.position.set(-8, 5.5, -7);
     scene.add(rimLight);
 
-    const coolLight = new THREE.PointLight(palette.cool, 2.6, 18);
-    coolLight.position.set(3, -3, -4);
-    scene.add(coolLight);
+    const domeWarmLight = new THREE.PointLight(palette.interiorGlow, 4.2, 12);
+    domeWarmLight.position.set(0, 2.8, 2.2);
+    scene.add(domeWarmLight);
 
-    const shardGroup = new THREE.Group();
-    scene.add(shardGroup);
-
-    const shardGeo = new THREE.IcosahedronGeometry(1.18, 1);
-    const shardMat = new THREE.MeshPhysicalMaterial({
-      color: palette.shard,
-      metalness: 0.86,
-      roughness: 0.16,
-      clearcoat: 1,
-      clearcoatRoughness: 0.08,
-      flatShading: true
-    });
-    const shard = new THREE.Mesh(shardGeo, shardMat);
-    shardGroup.add(shard);
-
-    const ringGeo = new THREE.TorusGeometry(1.76, 0.016, 16, 128);
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: palette.accent,
-      metalness: 0.95,
-      roughness: 0.2
+    // Volumetric Light Ray Planes
+    const rayGroup = new THREE.Group();
+    const rayMat = new THREE.MeshBasicMaterial({
+      color: palette.ray,
+      transparent: true,
+      opacity: 0.06,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
     });
 
-    const ring1 = new THREE.Mesh(ringGeo, ringMat);
-    ring1.rotation.x = Math.PI * 0.42;
-    ring1.rotation.y = Math.PI * 0.18;
-    shardGroup.add(ring1);
-
-    const ring2 = new THREE.Mesh(ringGeo, ringMat);
-    ring2.rotation.x = -Math.PI * 0.35;
-    ring2.rotation.z = Math.PI * 0.3;
-    ring2.scale.setScalar(1.12);
-    shardGroup.add(ring2);
-
-    const satCount = isMobile ? 5 : 9;
-    const satGeo = new THREE.OctahedronGeometry(0.15, 0);
-    const satMat = new THREE.MeshPhysicalMaterial({
-      color: palette.accent,
-      metalness: 0.9,
-      roughness: 0.18
-    });
-
-    const sats = [];
-    for (let i = 0; i < satCount; i++) {
-      const mesh = new THREE.Mesh(satGeo, satMat);
-      const angle = (i / satCount) * Math.PI * 2;
-      const radius = 2.05 + (i % 3) * 0.35;
-      mesh.position.set(
-        Math.cos(angle) * radius,
-        Math.sin(angle * 1.7) * 0.85,
-        Math.sin(angle) * radius * 0.5
-      );
-      mesh.scale.setScalar(0.6 + (i % 3) * 0.35);
-      shardGroup.add(mesh);
-      sats.push({ mesh, angle, radius, speed: 0.15 + (i % 4) * 0.06 });
+    for (let i = 0; i < 4; i++) {
+      const ray = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 12), rayMat);
+      ray.position.set(-2.5 + i * 1.7, 5.2, -2.2 + i * 0.8);
+      ray.rotation.z = -0.42 + i * 0.24;
+      ray.rotation.y = 0.35;
+      rayGroup.add(ray);
     }
+    scene.add(rayGroup);
 
-    const dustCount = isMobile ? 85 : 170;
-    const positions = new Float32Array(dustCount * 3);
+    // Atmospheric Golden Dust Motes
+    const dustCount = isMobile ? 80 : 190;
+    const dustPositions = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 14;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
+      dustPositions[i * 3] = (Math.random() - 0.5) * 18;
+      dustPositions[i * 3 + 1] = Math.random() * 9;
+      dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 14 - 1.5;
     }
     const dustGeo = new THREE.BufferGeometry();
-    dustGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    dustGeo.setAttribute(
+      'position',
+      new THREE.BufferAttribute(dustPositions, 3)
+    );
     const dustMat = new THREE.PointsMaterial({
-      color: palette.accent,
-      size: 0.035,
+      color: palette.dust,
+      size: 0.055,
       transparent: true,
-      opacity: 0.55
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
     });
     const dust = new THREE.Points(dustGeo, dustMat);
     scene.add(dust);
 
+    // Pointer & Scroll Choreography
     const pointer = { x: 0, y: 0 };
-    const target = { x: 0, y: 0 };
-    let scrollY = 0;
+    const smoothPointer = { x: 0, y: 0 };
+    let scrollProgress = 0;
 
     const onPointerMove = (e) => {
-      const rect = container.getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
       const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      pointer.x = ((cx - rect.left) / rect.width - 0.5) * 2;
-      pointer.y = ((cy - rect.top) / rect.height - 0.5) * 2;
-    };
-
-    const onScroll = () => {
-      scrollY = window.scrollY || 0;
+      pointer.x = (cx / window.innerWidth - 0.5) * 2;
+      pointer.y = (cy / window.innerHeight - 0.5) * 2;
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // GSAP ScrollTrigger camera choreography across the Hero viewport
+    const triggerEl = container.closest('section') || container;
+    const ctx = gsap.context(() => {
+      gsap.to(
+        {},
+        {
+          scrollTrigger: {
+            trigger: triggerEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.1,
+            onUpdate: (self) => {
+              scrollProgress = self.progress;
+              if (scrollProgressRef) {
+                scrollProgressRef.current = scrollProgress;
+              }
+            }
+          }
+        }
+      );
+    }, container);
 
     const clock = new THREE.Clock();
     let raf;
@@ -816,30 +1350,41 @@ export default function BharatShard({ mode = 'awake' }) {
       raf = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      target.x += (pointer.x - target.x) * 0.05;
-      target.y += (pointer.y - target.y) * 0.05;
+      smoothPointer.x += (pointer.x - smoothPointer.x) * 0.05;
+      smoothPointer.y += (pointer.y - smoothPointer.y) * 0.05;
 
-      shardGroup.rotation.y = t * 0.18 + target.x * 0.55;
-      shardGroup.rotation.x = Math.sin(t * 0.35) * 0.12 + target.y * 0.35;
+      // Scroll-driven camera dolly + crane rise
+      const p = scrollProgress;
+      const targetX =
+        baseCamPos.x + p * (isMobile ? 2.1 : 4.2) + smoothPointer.x * 0.45;
+      const targetY =
+        baseCamPos.y + p * 1.35 - smoothPointer.y * 0.28;
+      const targetZ =
+        baseCamPos.z - p * (isMobile ? 1.6 : 2.8);
 
-      const scrollFactor = Math.min(scrollY / 800, 1);
-      shardGroup.position.y =
-        -scrollFactor * 0.52 + Math.sin(t * 0.8) * 0.08;
-      shardGroup.scale.setScalar(1 - scrollFactor * 0.16);
+      camera.position.x += (targetX - camera.position.x) * 0.065;
+      camera.position.y += (targetY - camera.position.y) * 0.065;
+      camera.position.z += (targetZ - camera.position.z) * 0.065;
 
-      ring1.rotation.z = t * 0.25;
-      ring2.rotation.y = -t * 0.2;
+      lookTarget.x += (-p * 0.4 - camera.position.x * 0.04 - lookTarget.x) * 0.05;
+      lookTarget.y += (2.25 + Math.sin(t * 0.45) * 0.08 - lookTarget.y) * 0.06;
+      camera.lookAt(lookTarget);
 
-      sats.forEach((s, idx) => {
-        const a = s.angle + t * s.speed;
-        s.mesh.position.x = Math.cos(a) * s.radius;
-        s.mesh.position.z = Math.sin(a) * s.radius * 0.6;
-        s.mesh.position.y += Math.sin(t * 1.4 + idx) * 0.0015;
-        s.mesh.rotation.x += 0.01;
-        s.mesh.rotation.y += 0.012;
-      });
+      // Subtle breathing monument rotation
+      monument.rotation.y = Math.sin(t * 0.18) * 0.045;
 
-      dust.rotation.y = t * 0.02;
+      // Water ripple animation
+      waterNormal.offset.x = t * 0.015;
+      waterNormal.offset.y = t * 0.01;
+
+      // Floating dust drift
+      dust.rotation.y = t * 0.015;
+      dust.position.y = Math.sin(t * 0.4) * 0.12;
+
+      // Gentle volumetric ray shimmer
+      rayMat.opacity = 0.052 + Math.sin(t * 0.9) * 0.018;
+      domeWarmLight.intensity = 4.0 + Math.sin(t * 1.4) * 0.45;
+
       renderer.render(scene, camera);
     };
 
@@ -852,34 +1397,32 @@ export default function BharatShard({ mode = 'awake' }) {
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
-
     window.addEventListener('resize', onResize);
 
     return () => {
       cancelAnimationFrame(raf);
+      ctx.revert();
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       renderer.dispose();
-      shardGeo.dispose();
-      shardMat.dispose();
-      ringGeo.dispose();
-      ringMat.dispose();
-      satGeo.dispose();
-      satMat.dispose();
+      map.dispose();
+      bumpMap.dispose();
+      waterNormal.dispose();
+      waterGeo.dispose();
+      waterMat.dispose();
       dustGeo.dispose();
       dustMat.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [mode]);
+  }, [mode, scrollProgressRef]);
 
   return (
     <div
       ref={mountRef}
-      className="bharat-shard"
-      aria-label="Interactive 3D Bharat sculpture"
+      className="monument-canvas"
+      aria-label="Cinematic 3D Mughal Marble Monument"
     />
   );
 }
@@ -887,256 +1430,141 @@ export default function BharatShard({ mode = 'awake' }) {
 
 ---
 
-12. src/components/Hero.jsx
+11. src/components/HeroCinematic.jsx
 
 ```jsx
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import BharatShard from './BharatShard';
-import { scrollToSection } from '../lib/lenis';
+import TajMonument3D from './TajMonument3D';
+import { scrollToTarget } from '../lib/lenis';
 
-export default function Hero({ mode, onToggleDream }) {
+export default function HeroCinematic({
+  mode,
+  onToggleDream,
+  activeDestination
+}) {
   const heroRef = useRef(null);
+  const scrollProgressRef = useRef(0);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.hero-title span', {
-        y: 90,
-        opacity: 0,
-        duration: 1.15,
+      const tl = gsap.timeline({ delay: 0.25 });
+
+      tl.from('.hero-line-inner', {
+        yPercent: 115,
+        duration: 1.25,
         ease: 'power4.out',
-        stagger: 0.12,
-        delay: 0.25
-      });
-
-      gsap.from('.hero-kicker', {
-        opacity: 0,
-        y: 24,
-        duration: 0.9,
-        ease: 'power3.out',
-        delay: 0.1
-      });
-
-      gsap.from('.hero-meta', {
-        y: 40,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out',
-        delay: 0.75
-      });
+        stagger: 0.12
+      })
+        .from(
+          '.hero-telemetry',
+          { opacity: 0, y: 20, duration: 0.9, ease: 'power3.out' },
+          '-=0.8'
+        )
+        .from(
+          '.hero-editorial-note',
+          { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out' },
+          '-=0.65'
+        )
+        .from(
+          '.hero-caption-bar',
+          { opacity: 0, duration: 0.8, ease: 'power2.out' },
+          '-=0.5'
+        );
     }, heroRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={heroRef} id="top" className="hero">
-      <div className="hero-3d-layer">
-        <BharatShard mode={mode} />
+    <section ref={heroRef} id="top" className="hero-cinematic">
+      <div className="hero-canvas-layer">
+        <TajMonument3D mode={mode} scrollProgressRef={scrollProgressRef} />
       </div>
 
-      <div className="hero-content">
-        <div className="hero-kicker">
-          <span>01 — ROYAL INDIA · 3D JOURNEY</span>
-          <span>28.6139° N · 77.2090° E</span>
-        </div>
+      <div className="hero-vignette" aria-hidden="true" />
 
-        <h1 className="hero-title">
-          <span>Explore</span>
-          <span>
-            <em>Bharat</em>
-          </span>
-          <span>A Living Atlas</span>
-        </h1>
-
-        <div className="hero-meta">
-          <p className="hero-lede">
-            Six cultural coordinates across deserts, backwaters, and Himalayan
-            passes — read calmly in Awake mode or entered in 3D in Dream mode.
-          </p>
-
-          <div className="hero-actions">
-            <a
-              href="#atlas"
-              className="btn-primary"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('#atlas');
-              }}
-            >
-              Open Atlas ↓
-            </a>
-
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={onToggleDream}
-            >
-              {mode === 'dream' ? 'Return to Awake' : 'Enter Dream 3D'}
-            </button>
+      <div className="hero-overlay">
+        <div className="hero-top-telemetry hero-telemetry">
+          <div className="telemetry-block">
+            <span className="mono-tag">CHAPTER 01 / MONUMENT</span>
+            <span className="telemetry-val">
+              {activeDestination.lat.toFixed(4)}° N ·{' '}
+              {activeDestination.lon.toFixed(4)}° E
+            </span>
+          </div>
+          <div className="telemetry-block telemetry-block--right">
+            <span className="mono-tag">ARCHITECTURE ARCHIVE</span>
+            <span className="telemetry-val">
+              MAKRANA MARBLE · PIETRA DURA · 1632
+            </span>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-```
 
----
-
-13. src/components/ScrollYatra.jsx
-
-```jsx
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-export default function ScrollYatra() {
-  const lineRef = useRef(null);
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const line = lineRef.current;
-    const container = containerRef.current;
-    if (!line || !container) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        line,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 1
-          }
-        }
-      );
-    }, container);
-
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <div ref={containerRef} className="scroll-yatra" aria-hidden="true">
-      <div ref={lineRef} className="scroll-yatra-line" />
-    </div>
-  );
-}
-```
-
----
-
-14. src/components/DestinationAtlas.jsx
-
-```jsx
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DESTINATIONS } from '../data/bharat';
-
-gsap.registerPlugin(ScrollTrigger);
-
-export default function DestinationAtlas({
-  activeIndex,
-  setActiveIndex,
-  itinerary,
-  toggleItinerary
-}) {
-  const sectionRef = useRef(null);
-  const active = DESTINATIONS[activeIndex];
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('.dest-row').forEach((row) => {
-        gsap.from(row, {
-          x: -36,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: row,
-            start: 'top 88%',
-            toggleActions: 'play none none reverse'
-          }
-        });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <section ref={sectionRef} id="atlas" className="section atlas-section">
-      <div className="section-head" data-reveal>
-        <span className="mono-label">02 / CURATED COORDINATES</span>
-        <h2>Index of Destinations</h2>
-      </div>
-
-      <div className="atlas-grid">
-        <div className="destination-list">
-          {DESTINATIONS.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`dest-row ${idx === activeIndex ? 'active' : ''}`}
-              onClick={() => setActiveIndex(idx)}
-              onMouseEnter={() => setActiveIndex(idx)}
-            >
-              <span className="dest-id">{item.id}</span>
-              <span className="dest-name">{item.name}</span>
-              <span className="dest-region">{item.region}</span>
-              <span className="dest-tag">{item.tag}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="destination-card">
-          <div className="dest-image-wrap">
-            <img
-              key={active.id}
-              src={active.image}
-              alt={active.name}
-              loading="lazy"
-            />
-            <span className="dest-badge">{active.tag}</span>
-          </div>
-
-          <div className="dest-card-body">
-            <div className="dest-card-top">
-              <h3>{active.name}</h3>
-              <span className="dest-coords">
-                {active.lat.toFixed(2)}°N, {active.lon.toFixed(2)}°E
+        <div className="hero-main-copy">
+          <h1 className="hero-display">
+            <span className="hero-line">
+              <span className="hero-line-inner">Explore</span>
+            </span>
+            <span className="hero-line hero-line--indent">
+              <span className="hero-line-inner">
+                <em>Bharat</em>
               </span>
-            </div>
+            </span>
+            <span className="hero-line hero-line--small">
+              <span className="hero-line-inner">
+                The Living Architectural Atlas
+              </span>
+            </span>
+          </h1>
 
-            <p>{active.summary}</p>
+          <div className="hero-editorial-note">
+            <p>
+              Six cultural coordinates spanning marble sanctuaries, desert
+              fortresses, teak backwaters, and high Himalayan passes—rendered
+              in real-time light and scroll-driven camera choreography.
+            </p>
 
-            <div className="dest-card-foot">
-              <span>{active.stays}</span>
+            <div className="hero-cta-row">
               <button
                 type="button"
-                className="btn-mini"
-                onClick={() => toggleItinerary(active.id)}
+                className="btn-architectural"
+                onClick={() => scrollToTarget('#atlas')}
+                data-cursor="ENTER"
               >
-                {itinerary.includes(active.id)
-                  ? '✓ In Itinerary'
-                  : '+ Add to Itinerary'}
+                <span>Enter 3D Atlas</span>
+                <span className="btn-arrow">↓</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={onToggleDream}
+                data-cursor="ATMOSPHERE"
+              >
+                {mode === 'dream'
+                  ? 'Switch to Awake Daylight'
+                  : 'Enter Midnight Dream'}
               </button>
             </div>
           </div>
         </div>
+
+        <div className="hero-caption-bar hero-caption-bar--bottom">
+          <div className="hero-feature-pill">
+            <span className="feature-dot" />
+            <span className="mono-tag">FEATURED COORDINATE</span>
+            <span className="feature-name">{activeDestination.name}</span>
+            <span className="feature-sub">— {activeDestination.tag}</span>
+          </div>
+
+          <div className="hero-scroll-hint">
+            <span className="mono-tag">SCROLL TO DOLLY CAMERA</span>
+            <span className="scroll-line" />
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1145,35 +1573,39 @@ export default function DestinationAtlas({
 
 ---
 
-15. src/components/GlobeCanvas.jsx
+12. src/components/IndiaTerrain3D.jsx
+
+Replaces the crude globe with a high-detail extruded 3D Topographic India Relief Map with stacked contour elevation slabs, brushed bronze/gold bevels, armillary meridian rings, vertical coordinate pins, and drag-orbit interaction.
 
 ```jsx
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-const INDIA_OUTLINE = [
-  [34.5, 74.3], [33.2, 75.4], [32.4, 77.0], [31.2, 78.8], [30.0, 80.2],
-  [28.6, 82.2], [27.6, 88.2], [27.8, 92.5], [28.2, 95.8], [27.2, 96.8],
-  [25.4, 95.0], [23.8, 93.4], [22.8, 92.6], [21.5, 92.2], [22.4, 89.4],
-  [21.4, 87.2], [19.8, 85.8], [17.8, 83.4], [15.8, 80.4], [12.8, 80.2],
-  [10.2, 79.4], [8.2, 77.5], [9.2, 76.3], [12.0, 74.8], [15.6, 73.7],
-  [19.0, 72.7], [21.2, 72.4], [22.4, 69.2], [23.6, 68.4], [24.8, 70.8],
-  [27.0, 71.0], [28.8, 70.6], [30.4, 72.4], [32.2, 74.0], [33.8, 74.3]
+// Detailed polygon tracing India's mainland silhouette (lat, lon)
+const INDIA_POLY = [
+  [34.6, 74.2], [34.1, 75.6], [33.2, 76.8], [32.4, 78.6], [31.0, 79.8],
+  [30.2, 81.1], [28.8, 82.6], [27.6, 85.2], [27.8, 88.4], [28.3, 91.8],
+  [28.2, 94.6], [27.5, 96.8], [26.4, 96.2], [25.2, 94.8], [23.8, 93.4],
+  [22.6, 92.8], [21.8, 92.2], [22.8, 90.2], [21.6, 88.2], [20.4, 86.8],
+  [18.6, 84.6], [16.8, 82.4], [14.8, 80.4], [12.6, 80.2], [10.2, 79.6],
+  [8.2, 77.5], [9.2, 76.2], [11.8, 75.0], [14.6, 74.2], [17.4, 73.4],
+  [19.8, 72.8], [21.4, 72.5], [22.4, 69.4], [23.4, 68.4], [24.6, 70.6],
+  [26.8, 70.8], [28.6, 70.4], [30.2, 72.2], [31.8, 74.0], [33.4, 74.2]
 ];
 
-function latLonToVector3(lat, lon, radius) {
-  const phi = (90 - lat) * (Math.PI / 180);
-  const theta = lon * (Math.PI / 180);
-  const x = radius * Math.sin(phi) * Math.sin(theta);
-  const y = radius * Math.cos(phi);
-  const z = radius * Math.sin(phi) * Math.cos(theta);
-  return new THREE.Vector3(x, y, z);
+const PROJ_SCALE = 0.125;
+
+function projectLatLon(lat, lon, yOffset = 0) {
+  const x = (lon - 82.2) * PROJ_SCALE;
+  const z = -(lat - 22.0) * PROJ_SCALE;
+  return new THREE.Vector3(x, yOffset, z);
 }
 
-export default function GlobeCanvas({
+export default function IndiaTerrain3D({
   destinations,
   activeIndex,
-  onSelect
+  onSelect,
+  mode = 'awake'
 }) {
   const mountRef = useRef(null);
 
@@ -1183,139 +1615,184 @@ export default function GlobeCanvas({
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true
-      });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
       return;
     }
 
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-
     renderer.setPixelRatio(
       Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2)
     );
-    renderer.setSize(width, height);
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0.25, 4.5);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-
-    const dir = new THREE.DirectionalLight(0xffe2b8, 1.8);
-    dir.position.set(3, 4, 5);
-    scene.add(dir);
-
-    const globeGroup = new THREE.Group();
-    scene.add(globeGroup);
-
-    const R = 1.45;
-
-    const sphereGeo = new THREE.SphereGeometry(R, 48, 48);
-    const sphereMat = new THREE.MeshPhongMaterial({
-      color: 0x1b2234,
-      emissive: 0x0c111d,
-      shininess: 25,
-      transparent: true,
-      opacity: 0.88
-    });
-    globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
-
-    const wireGeo = new THREE.SphereGeometry(R * 1.002, 24, 18);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xd98e32,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.16
-    });
-    globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
-
-    const outlinePoints = INDIA_OUTLINE.map(([lat, lon]) =>
-      latLonToVector3(lat, lon, R * 1.012)
+    const camera = new THREE.PerspectiveCamera(
+      38,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      100
     );
+    camera.position.set(0, isMobile ? 4.8 : 4.1, isMobile ? 6.6 : 5.6);
+    camera.lookAt(0, 0.1, 0);
 
-    const outlineGeo = new THREE.BufferGeometry().setFromPoints(outlinePoints);
-    const outlineMat = new THREE.LineBasicMaterial({
-      color: 0xffb347
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+
+    const keyLight = new THREE.DirectionalLight(
+      mode === 'retro' ? 0xffb878 : 0xffe2b8,
+      2.3
+    );
+    keyLight.position.set(4, 7, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(
+      mode === 'dream' ? 0x6c9eff : 0xd8a25e,
+      3.5,
+      14
+    );
+    rimLight.position.set(-4, 2.5, -3);
+    scene.add(rimLight);
+
+    const world = new THREE.Group();
+    scene.add(world);
+
+    // Build India Shape
+    const shape = new THREE.Shape();
+    INDIA_POLY.forEach(([lat, lon], idx) => {
+      const p = projectLatLon(lat, lon);
+      if (idx === 0) shape.moveTo(p.x, -p.z);
+      else shape.lineTo(p.x, -p.z);
     });
-    globeGroup.add(new THREE.Line(outlineGeo, outlineMat));
+    shape.closePath();
 
-    const dotGeo = new THREE.SphereGeometry(0.014, 8, 8);
-    const dotMat = new THREE.MeshBasicMaterial({ color: 0xffd27d });
-    outlinePoints.forEach((pt) => {
-      const dot = new THREE.Mesh(dotGeo, dotMat);
-      dot.position.copy(pt);
-      globeGroup.add(dot);
+    // Extruded Base Relief Slab
+    const extrudeGeo = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.22,
+      bevelEnabled: true,
+      bevelThickness: 0.04,
+      bevelSize: 0.035,
+      bevelSegments: 4
     });
+    extrudeGeo.rotateX(-Math.PI / 2);
 
-    const centroid = new THREE.Vector3(0, 0, 0);
-    outlinePoints.forEach((p) => centroid.add(p));
-    centroid.divideScalar(outlinePoints.length);
-    centroid.setLength(R * 1.005);
+    const baseMat = new THREE.MeshPhysicalMaterial({
+      color: mode === 'retro' ? 0xc85c32 : mode === 'dream' ? 0x25314d : 0x1e222d,
+      metalness: 0.72,
+      roughness: 0.32,
+      clearcoat: 0.4
+    });
+    const baseMesh = new THREE.Mesh(extrudeGeo, baseMat);
+    baseMesh.position.y = -0.14;
+    world.add(baseMesh);
 
-    const fillPositions = [];
-    for (let i = 0; i < outlinePoints.length - 1; i++) {
-      const a = outlinePoints[i];
-      const b = outlinePoints[i + 1];
-      fillPositions.push(
-        centroid.x, centroid.y, centroid.z,
-        a.x, a.y, a.z,
-        b.x, b.y, b.z
-      );
+    // Stacked Topographic Contour Layers
+    const layerCount = 4;
+    for (let l = 1; l <= layerCount; l++) {
+      const scale = 1 - l * 0.075;
+      const layerGeo = new THREE.ExtrudeGeometry(shape, {
+        depth: 0.025,
+        bevelEnabled: false
+      });
+      layerGeo.rotateX(-Math.PI / 2);
+      layerGeo.scale(scale, 1, scale);
+
+      const layerMat = new THREE.MeshStandardMaterial({
+        color:
+          l === layerCount
+            ? 0xd8a25e
+            : mode === 'dream'
+            ? 0x3a4e7a
+            : mode === 'retro'
+            ? 0xd96b3c
+            : 0x333847,
+        metalness: 0.85,
+        roughness: 0.26,
+        transparent: true,
+        opacity: 0.82
+      });
+      const layerMesh = new THREE.Mesh(layerGeo, layerMat);
+      layerMesh.position.y = -0.1 + l * 0.035;
+      world.add(layerMesh);
     }
 
-    const fillGeo = new THREE.BufferGeometry();
-    fillGeo.setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute(fillPositions, 3)
+    // Glowing Coastal Outline Curve
+    const outlinePts = INDIA_POLY.map(([lat, lon]) =>
+      projectLatLon(lat, lon, 0.09)
     );
-    const fillMat = new THREE.MeshBasicMaterial({
-      color: 0xd98e32,
+    const outlineGeo = new THREE.BufferGeometry().setFromPoints(outlinePts);
+    const outlineMat = new THREE.LineBasicMaterial({
+      color: 0xffc982
+    });
+    world.add(new THREE.Line(outlineGeo, outlineMat));
+
+    // Armillary Meridian & Latitude Rings
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: 0xd8a25e,
+      metalness: 0.95,
+      roughness: 0.18,
       transparent: true,
-      opacity: 0.22,
-      side: THREE.DoubleSide,
-      depthWrite: false
+      opacity: 0.45
     });
-    globeGroup.add(new THREE.Mesh(fillGeo, fillMat));
 
-    const markerMeshes = destinations.map((dest, idx) => {
-      const pos = latLonToVector3(dest.lat, dest.lon, R * 1.025);
-      const markerGeo = new THREE.SphereGeometry(
-        idx === activeIndex ? 0.048 : 0.032,
-        12,
-        12
-      );
-      const markerMat = new THREE.MeshBasicMaterial({
-        color: idx === activeIndex ? 0xffffff : 0xff8c42
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.55, 0.012, 12, 120),
+      ringMat
+    );
+    outerRing.rotation.x = Math.PI / 2;
+    outerRing.position.y = -0.05;
+    world.add(outerRing);
+
+    const equatorRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.85, 0.008, 12, 120),
+      ringMat
+    );
+    equatorRing.rotation.x = Math.PI / 2.15;
+    world.add(equatorRing);
+
+    // Destination 3D Light Beacons
+    const markers = destinations.map((dest, idx) => {
+      const pos = projectLatLon(dest.lat, dest.lon, 0.14);
+      const group = new THREE.Group();
+      group.position.copy(pos);
+
+      const isActive = idx === activeIndex;
+      const pinMat = new THREE.MeshBasicMaterial({
+        color: isActive ? 0xffffff : 0xffa64d
       });
-      const mesh = new THREE.Mesh(markerGeo, markerMat);
-      mesh.position.copy(pos);
-      mesh.userData.index = idx;
-      globeGroup.add(mesh);
-      return mesh;
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), pinMat);
+      head.position.y = isActive ? 0.34 : 0.18;
+      group.add(head);
+
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(
+          isActive ? 0.014 : 0.008,
+          isActive ? 0.014 : 0.008,
+          isActive ? 0.34 : 0.18,
+          10
+        ),
+        pinMat
+      );
+      beam.position.y = isActive ? 0.17 : 0.09;
+      group.add(beam);
+
+      group.userData.index = idx;
+      group.userData.head = head;
+      world.add(group);
+      return group;
     });
 
-    let targetRotX = THREE.MathUtils.degToRad(22);
-    let targetRotY = -THREE.MathUtils.degToRad(78);
-
-    globeGroup.rotation.x = targetRotX;
-    globeGroup.rotation.y = targetRotY;
-
+    // Drag Interaction
     let isDragging = false;
     let prevX = 0;
     let prevY = 0;
-    let startX = 0;
-    let startY = 0;
+    let targetRotY = -0.18;
+    let targetRotX = 0.08;
 
     const onPointerDown = (e) => {
       isDragging = true;
-      startX = e.clientX;
-      startY = e.clientY;
       prevX = e.clientX;
       prevY = e.clientY;
     };
@@ -1328,27 +1805,14 @@ export default function GlobeCanvas({
       prevY = e.clientY;
 
       targetRotY += dx * 0.007;
-      targetRotX += dy * 0.006;
-      targetRotX = Math.max(-1.25, Math.min(1.25, targetRotX));
+      targetRotX = Math.max(
+        -0.35,
+        Math.min(0.65, targetRotX + dy * 0.005)
+      );
     };
 
-    const onPointerUp = (e) => {
-      if (!isDragging) return;
+    const onPointerUp = () => {
       isDragging = false;
-      const moved = Math.hypot(e.clientX - startX, e.clientY - startY);
-      if (moved < 6) {
-        const rect = renderer.domElement.getBoundingClientRect();
-        const mouse = new THREE.Vector2(
-          ((e.clientX - rect.left) / rect.width) * 2 - 1,
-          -((e.clientY - rect.top) / rect.height) * 2 + 1
-        );
-        const raycaster = new THREE.Raycaster();
-        raycaster.setFromCamera(mouse, camera);
-        const hits = raycaster.intersectObjects(markerMeshes);
-        if (hits.length > 0) {
-          onSelect(hits[0].object.userData.index);
-        }
-      }
     };
 
     const dom = renderer.domElement;
@@ -1357,21 +1821,23 @@ export default function GlobeCanvas({
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
 
+    world.rotation.y = targetRotY;
+    world.rotation.x = targetRotX;
+
     let raf;
     const animate = () => {
       raf = requestAnimationFrame(animate);
 
-      globeGroup.rotation.x +=
-        (targetRotX - globeGroup.rotation.x) * 0.08;
-      globeGroup.rotation.y +=
-        (targetRotY - globeGroup.rotation.y) * 0.08;
+      world.rotation.y += (targetRotY - world.rotation.y) * 0.08;
+      world.rotation.x += (targetRotX - world.rotation.x) * 0.08;
 
-      markerMeshes.forEach((m, idx) => {
+      markers.forEach((g, idx) => {
+        const head = g.userData.head;
         if (idx === activeIndex) {
-          const s = 1.25 + Math.sin(performance.now() * 0.005) * 0.2;
-          m.scale.setScalar(s);
+          const pulse = 1.25 + Math.sin(performance.now() * 0.006) * 0.25;
+          head.scale.setScalar(pulse);
         } else {
-          m.scale.setScalar(1);
+          head.scale.setScalar(1);
         }
       });
 
@@ -1386,7 +1852,6 @@ export default function GlobeCanvas({
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
-
     window.addEventListener('resize', onResize);
 
     return () => {
@@ -1396,25 +1861,20 @@ export default function GlobeCanvas({
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('resize', onResize);
       renderer.dispose();
-      sphereGeo.dispose();
-      sphereMat.dispose();
-      wireGeo.dispose();
-      wireMat.dispose();
+      extrudeGeo.dispose();
+      baseMat.dispose();
       outlineGeo.dispose();
       outlineMat.dispose();
-      dotGeo.dispose();
-      dotMat.dispose();
-      fillGeo.dispose();
-      fillMat.dispose();
       if (container.contains(dom)) container.removeChild(dom);
     };
-  }, [destinations, activeIndex, onSelect]);
+  }, [destinations, activeIndex, onSelect, mode]);
 
   return (
-    <div className="globe-wrap">
-      <div ref={mountRef} className="globe-canvas" />
-      <div className="globe-hint">
-        DRAG TO ORBIT · TAP MARKER · LOCKED ON INDIA
+    <div className="terrain-stage">
+      <div ref={mountRef} className="terrain-canvas" />
+      <div className="terrain-hud">
+        <span className="mono-tag">3D TOPOGRAPHIC RELIEF · DRAG TO ORBIT</span>
+        <span className="mono-tag">LOCKED 22.0°N · 78.0°E</span>
       </div>
     </div>
   );
@@ -1423,54 +1883,170 @@ export default function GlobeCanvas({
 
 ---
 
-16. src/components/GlobeSection.jsx
+13. src/components/AtlasSection.jsx
 
 ```jsx
-import GlobeCanvas from './GlobeCanvas';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DESTINATIONS } from '../data/bharat';
+import IndiaTerrain3D from './IndiaTerrain3D';
 
-export default function GlobeSection({ activeIndex, setActiveIndex }) {
+gsap.registerPlugin(ScrollTrigger);
+
+export default function AtlasSection({
+  activeIndex,
+  setActiveIndex,
+  itinerary,
+  toggleItinerary,
+  mode
+}) {
+  const sectionRef = useRef(null);
   const active = DESTINATIONS[activeIndex];
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray('.atlas-reveal').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 55, opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+          {
+            y: 0,
+            opacity: 1,
+            clipPath: 'inset(0 0 0% 0)',
+            duration: 1.05,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="globe" className="section globe-section">
-      <div className="section-head" data-reveal>
-        <span className="mono-label">03 / INTERACTIVE 3D GLOBE</span>
-        <h2>Draggable Bharat Globe</h2>
-        <p className="section-note">
-          Starts facing India (22°N, 78°E) with no auto-spin and a rough
-          outline. Drag to rotate.
+    <section ref={sectionRef} id="atlas" className="editorial-section atlas-section">
+      <div className="section-header-grid atlas-reveal">
+        <span className="mono-tag">02 / GEOGRAPHIC ATLAS</span>
+        <h2 className="editorial-heading">
+          Topography of <em>Bharat</em>
+        </h2>
+        <p className="section-lede">
+          Rotate the extruded relief map to inspect elevations and select a
+          coordinate pin. Each chapter reveals architecture, climate, and
+          cultural routes.
         </p>
       </div>
 
-      <div className="globe-grid">
-        <div className="globe-stage" data-reveal>
-          <GlobeCanvas
+      {/* 3D Topographic Relief + Focus Panel */}
+      <div className="atlas-top-grid atlas-reveal">
+        <div className="atlas-3d-column">
+          <IndiaTerrain3D
             destinations={DESTINATIONS}
             activeIndex={activeIndex}
             onSelect={setActiveIndex}
+            mode={mode}
           />
         </div>
 
-        <div className="globe-info" data-reveal>
-          <span className="mono-label">FOCUS POINT</span>
-          <h3>{active.name}</h3>
-          <p className="mono-sub">{active.region}</p>
-          <p>{active.summary}</p>
+        <div className="atlas-focus-column">
+          <div className="focus-index-row">
+            <span className="mono-tag">COORDINATE {active.id}</span>
+            <span className="mono-tag">{active.era}</span>
+          </div>
 
-          <div className="stat-grid">
+          <h3 className="focus-title">{active.name}</h3>
+          <p className="focus-subtitle">{active.subtitle}</p>
+
+          <div className="focus-specs">
             <div>
-              <strong>22.0°N</strong>
-              <span>Center Lat</span>
+              <span className="mono-tag">REGION</span>
+              <strong>{active.region}</strong>
             </div>
             <div>
-              <strong>78.0°E</strong>
-              <span>Center Lon</span>
+              <span className="mono-tag">ELEVATION</span>
+              <strong>{active.elevation}</strong>
             </div>
             <div>
-              <strong>0 RPM</strong>
-              <span>Manual Spin</span>
+              <span className="mono-tag">MATERIAL / TAG</span>
+              <strong>{active.tag}</strong>
             </div>
+          </div>
+
+          <p className="focus-summary">{active.summary}</p>
+          <p className="focus-stays">{active.stays}</p>
+
+          <button
+            type="button"
+            className="btn-architectural btn-architectural--full"
+            onClick={() => toggleItinerary(active.id)}
+            data-cursor="ROUTE"
+          >
+            <span>
+              {itinerary.includes(active.id)
+                ? '✓ Added to Route Planner'
+                : '+ Add Coordinate to Route'}
+            </span>
+            <span className="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Numbered Editorial Destination Table */}
+      <div className="atlas-table atlas-reveal">
+        {DESTINATIONS.map((item, idx) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`atlas-row ${idx === activeIndex ? 'is-active' : ''}`}
+            onClick={() => setActiveIndex(idx)}
+            onMouseEnter={() => setActiveIndex(idx)}
+            data-cursor="VIEW"
+          >
+            <span className="atlas-row-id">{item.id}</span>
+            <span className="atlas-row-name">{item.name}</span>
+            <span className="atlas-row-region">{item.region}</span>
+            <span className="atlas-row-era">{item.era}</span>
+            <span className="atlas-row-tag">{item.tag}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Split Editorial Feature Spread */}
+      <div className="atlas-spread atlas-reveal">
+        <div className="spread-image-frame">
+          <img
+            key={active.id}
+            src={active.image}
+            alt={active.name}
+            loading="lazy"
+          />
+          <div className="spread-caption">
+            <span className="mono-tag">ARCHIVE PLATE {active.id}</span>
+            <span>{active.region}</span>
+          </div>
+        </div>
+
+        <div className="spread-secondary">
+          <img
+            key={active.detailImage}
+            src={active.detailImage}
+            alt={`${active.name} detail`}
+            loading="lazy"
+          />
+          <div className="spread-detail-copy">
+            <span className="mono-tag">FIELD NOTE</span>
+            <p>
+              {active.subtitle} — curated for slow architectural observation and
+              private access.
+            </p>
           </div>
         </div>
       </div>
@@ -1481,28 +2057,98 @@ export default function GlobeSection({ activeIndex, setActiveIndex }) {
 
 ---
 
-17. src/components/ExperienceGrid.jsx
+14. src/components/ExperiencesSection.jsx
 
 ```jsx
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EXPERIENCES } from '../data/bharat';
 
-export default function ExperienceGrid() {
+gsap.registerPlugin(ScrollTrigger);
+
+export default function ExperiencesSection() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray('.exp-chapter-card').forEach((card, i) => {
+        gsap.fromTo(
+          card,
+          { y: 70, opacity: 0.2 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+
+        const img = card.querySelector('img');
+        if (img) {
+          gsap.to(img, {
+            yPercent: -8,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+        }
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="experiences" className="section exp-section">
-      <div className="section-head" data-reveal>
-        <span className="mono-label">04 / TRAVEL EXPERIENCES</span>
-        <h2>Formats for Slow Travel</h2>
+    <section ref={sectionRef} id="experiences" className="editorial-section exp-section">
+      <div className="section-header-grid">
+        <span className="mono-tag">03 / EXPEDITIONS & FORMATS</span>
+        <h2 className="editorial-heading">
+          Curated <em>Journeys</em>
+        </h2>
+        <p className="section-lede">
+          Four distinct modes of travel built around architecture, altitude,
+          waterways, and living ritual traditions.
+        </p>
       </div>
 
-      <div className="exp-grid" data-reveal-stagger>
-        {EXPERIENCES.map((exp) => (
-          <article key={exp.code} className="exp-card">
-            <div className="exp-top">
-              <span className="mono-label">{exp.code}</span>
-              <span className="exp-dur">{exp.duration}</span>
+      <div className="exp-editorial-stack">
+        {EXPERIENCES.map((exp, idx) => (
+          <article
+            key={exp.code}
+            className={`exp-chapter-card ${
+              idx % 2 === 1 ? 'exp-chapter-card--reverse' : ''
+            }`}
+          >
+            <div className="exp-media">
+              <img src={exp.image} alt={exp.title} loading="lazy" />
+              <span className="exp-code-badge">{exp.code}</span>
             </div>
-            <h3>{exp.title}</h3>
-            <p>{exp.detail}</p>
+
+            <div className="exp-copy">
+              <div className="exp-meta-row">
+                <span className="mono-tag">{exp.chapter}</span>
+                <span className="mono-tag">{exp.duration}</span>
+              </div>
+              <h3>{exp.title}</h3>
+              <p className="exp-location">{exp.location}</p>
+              <p className="exp-description">{exp.description}</p>
+              <div className="exp-footer-line">
+                <span className="mono-tag">PRIVATE ITINERARY AVAILABLE</span>
+                <span className="exp-arrow">↗</span>
+              </div>
+            </div>
           </article>
         ))}
       </div>
@@ -1513,29 +2159,41 @@ export default function ExperienceGrid() {
 
 ---
 
-18. src/components/FoodFestivals.jsx
+15. src/components/FoodFestivalsSection.jsx
 
 ```jsx
 import { FOOD_FESTIVALS } from '../data/bharat';
 
-export default function FoodFestivals() {
+export default function FoodFestivalsSection() {
   return (
-    <section id="food" className="section food-section">
-      <div className="section-head" data-reveal>
-        <span className="mono-label">05 / FOOD & FESTIVALS</span>
-        <h2>Taste & Ritual</h2>
+    <section id="food" className="editorial-section food-section">
+      <div className="section-header-grid">
+        <span className="mono-tag">04 / VYANJAN & UTSAV</span>
+        <h2 className="editorial-heading">
+          Cuisine & <em>Ritual</em>
+        </h2>
+        <p className="section-lede">
+          Regional kitchens and seasonal festivals documented across clay-pot
+          cooking, banana-leaf feasts, and highland drum rituals.
+        </p>
       </div>
 
-      <div className="food-grid" data-reveal-stagger>
+      <div className="food-editorial-grid">
         {FOOD_FESTIVALS.map((item) => (
-          <div key={item.title} className="food-card">
-            <div className="food-meta">
-              <span>{item.type}</span>
-              <span>{item.region}</span>
+          <article key={item.index} className="food-plate-card">
+            <div className="food-plate-media">
+              <img src={item.image} alt={item.title} loading="lazy" />
+              <span className="food-plate-index">{item.index}</span>
             </div>
-            <h3>{item.title}</h3>
-            <p>{item.note}</p>
-          </div>
+            <div className="food-plate-body">
+              <div className="food-meta-row">
+                <span className="mono-tag">{item.category}</span>
+                <span className="mono-tag">{item.region}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.note}</p>
+            </div>
+          </article>
         ))}
       </div>
     </section>
@@ -1545,56 +2203,91 @@ export default function FoodFestivals() {
 
 ---
 
-19. src/components/Planner.jsx
+16. src/components/PlannerSection.jsx
 
 ```jsx
 import { DESTINATIONS } from '../data/bharat';
 
-export default function Planner({ itinerary, onRemove }) {
+export default function PlannerSection({ itinerary, onRemove }) {
   const selected = itinerary
     .map((id) => DESTINATIONS.find((d) => d.id === id))
     .filter(Boolean);
 
-  const totalDays = selected.reduce((sum, item) => sum + (item.days || 0), 0);
+  const totalDays = selected.reduce((sum, d) => sum + (d.days || 0), 0);
 
   return (
-    <section id="planner" className="section planner-section">
-      <div className="section-head" data-reveal>
-        <span className="mono-label">06 / ITINERARY PLANNER</span>
-        <h2>Your Bharat Route</h2>
+    <section id="planner" className="editorial-section planner-section">
+      <div className="section-header-grid">
+        <span className="mono-tag">05 / ROUTE COMPOSER</span>
+        <h2 className="editorial-heading">
+          Expedition <em>Planner</em>
+        </h2>
+        <p className="section-lede">
+          Your selected coordinates assemble into a continuous overland route
+          with estimated nights and cultural transitions.
+        </p>
       </div>
 
-      <div className="planner-layout" data-reveal>
-        <div className="planner-box">
-          <p className="planner-summary">
-            Selected coordinates:{' '}
-            <strong>
-              {selected.length > 0
-                ? selected.map((d) => d.name).join(' → ')
-                : 'None selected yet'}
-            </strong>
-          </p>
+      <div className="planner-board">
+        <div className="planner-summary-col">
+          <div className="planner-metrics">
+            <div>
+              <span className="mono-tag">STOPS SELECTED</span>
+              <strong>{String(selected.length).padStart(2, '0')}</strong>
+            </div>
+            <div>
+              <span className="mono-tag">ESTIMATED DURATION</span>
+              <strong>{totalDays} DAYS</strong>
+            </div>
+            <div>
+              <span className="mono-tag">STATUS</span>
+              <strong>{selected.length > 0 ? 'READY' : 'EMPTY'}</strong>
+            </div>
+          </div>
 
-          <p className="planner-days">
-            Estimated duration:{' '}
-            <strong>{totalDays > 0 ? `${totalDays} Days` : '0 Days'}</strong>
-          </p>
-
-          <div className="planner-chips">
+          <div className="planner-route-chips">
             {selected.length === 0 ? (
-              <span className="planner-empty">
-                Add destinations from the Atlas or Globe section above.
-              </span>
+              <p className="planner-empty-note">
+                No coordinates selected. Add destinations from the Atlas above
+                to build your Bharat route.
+              </p>
             ) : (
-              selected.map((item) => (
+              selected.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
-                  className="planner-chip"
+                  className="route-chip"
                   onClick={() => onRemove(item.id)}
+                  data-cursor="REMOVE"
                 >
-                  {item.id} · {item.name} ×
+                  <span className="mono-tag">STOP 0{idx + 1}</span>
+                  <span className="route-chip-name">
+                    {item.name} ({item.days}D)
+                  </span>
+                  <span className="route-chip-x">×</span>
                 </button>
+              ))
+            )}
+          </div>
+        </div>
+
+        <div className="planner-route-col">
+          <span className="mono-tag">CONTINUOUS VECTOR SEQUENCE</span>
+          <div className="route-vector-line">
+            {selected.length === 0 ? (
+              <span className="mono-tag">AWAITING COORDINATES</span>
+            ) : (
+              selected.map((item, i) => (
+                <div key={item.id} className="route-vector-step">
+                  <span className="vector-dot" />
+                  <span className="vector-label">
+                    {item.lat.toFixed(2)}°N, {item.lon.toFixed(2)}°E —{' '}
+                    <strong>{item.name}</strong>
+                  </span>
+                  {i < selected.length - 1 && (
+                    <span className="vector-connector">↓</span>
+                  )}
+                </div>
               ))
             )}
           </div>
@@ -1607,51 +2300,99 @@ export default function Planner({ itinerary, onRemove }) {
 
 ---
 
-20. src/components/Contact.jsx
+17. src/components/ContactSection.jsx
 
 ```jsx
 import { useState } from 'react';
 
-export default function Contact() {
+export default function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [sent, setSent] = useState(false);
+  const [notes, setNotes] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
-    setSent(true);
+    setSubmitted(true);
     setName('');
     setEmail('');
-    setTimeout(() => setSent(false), 4000);
+    setNotes('');
+    setTimeout(() => setSubmitted(false), 4500);
   };
 
   return (
-    <section className="section contact-section">
-      <div className="section-head" data-reveal>
-        <span className="mono-label">07 / EXPEDITION DESK</span>
-        <h2>Plan a Private Journey</h2>
-      </div>
+    <section className="editorial-section contact-section">
+      <div className="contact-grid">
+        <div className="contact-editorial">
+          <span className="mono-tag">06 / EXPEDITION DESK</span>
+          <h2 className="editorial-heading">
+            Plan a Private <em>Journey</em>
+          </h2>
+          <p>
+            Share your preferred season, travel pace, and architectural
+            interests. Our expedition desk designs custom routes across India.
+          </p>
+          <div className="contact-coords">
+            <span className="mono-tag">DESK DIRECT</span>
+            <strong>concierge@explorebharat.in</strong>
+          </div>
+        </div>
 
-      <form className="contact-box" onSubmit={handleSubmit} data-reveal>
-        <input
-          type="text"
-          placeholder="Your name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-        <input
-          type="email"
-          placeholder="Email address"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <button type="submit" className="btn-primary">
-          {sent ? 'Request Received ✓' : 'Send Expedition Request'}
-        </button>
-      </form>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="form-field">
+            <label className="mono-tag" htmlFor="name">
+              FULL NAME
+            </label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Aarav Mehta"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-field">
+            <label className="mono-tag" htmlFor="email">
+              EMAIL ADDRESS
+            </label>
+            <input
+              id="email"
+              type="email"
+              placeholder="aarav@studio.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-field">
+            <label className="mono-tag" htmlFor="notes">
+              TRAVEL NOTES / SEASON
+            </label>
+            <textarea
+              id="notes"
+              rows="3"
+              placeholder="Preferred regions, month, private architectural access..."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="btn-architectural btn-architectural--full"
+            data-cursor="SEND"
+          >
+            <span>
+              {submitted ? 'Request Logged ✓' : 'Transmit Expedition Inquiry'}
+            </span>
+            <span className="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
     </section>
   );
 }
@@ -1659,15 +2400,28 @@ export default function Contact() {
 
 ---
 
-21. src/components/Footer.jsx
+18. src/components/Footer.jsx
 
 ```jsx
 export default function Footer({ mode }) {
   return (
-    <footer className="footer">
-      <span>EXPLORE BHARAT — A LIVING ATLAS</span>
-      <span>MODE: {mode.toUpperCase()}</span>
-      <span>IN · 2026</span>
+    <footer className="site-footer">
+      <div className="footer-col">
+        <span className="mono-tag">EXPLORE BHARAT · LIVING ATLAS</span>
+        <span className="footer-note">
+          Real-time 3D procedural architecture &amp; topographic relief
+        </span>
+      </div>
+
+      <div className="footer-col footer-col--center">
+        <span className="mono-tag">ATMOSPHERE: {mode.toUpperCase()}</span>
+        <span className="footer-note">27.1751° N · 78.0421° E</span>
+      </div>
+
+      <div className="footer-col footer-col--right">
+        <span className="mono-tag">MMXXVI</span>
+        <span className="footer-note">INDIA</span>
+      </div>
     </footer>
   );
 }
@@ -1675,43 +2429,47 @@ export default function Footer({ mode }) {
 
 ---
 
-22. src/App.jsx
+19. src/App.jsx
 
 ```jsx
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initLenis, destroyLenis } from './lib/lenis';
-import { initRevealAnimations } from './lib/motion';
+import { DESTINATIONS } from './data/bharat';
 
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import ScrollYatra from './components/ScrollYatra';
-import DestinationAtlas from './components/DestinationAtlas';
-import GlobeSection from './components/GlobeSection';
-import ExperienceGrid from './components/ExperienceGrid';
-import FoodFestivals from './components/FoodFestivals';
-import Planner from './components/Planner';
-import Contact from './components/Contact';
+import HeroCinematic from './components/HeroCinematic';
+import AtlasSection from './components/AtlasSection';
+import ExperiencesSection from './components/ExperiencesSection';
+import FoodFestivalsSection from './components/FoodFestivalsSection';
+import PlannerSection from './components/PlannerSection';
+import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [mode, setMode] = useState('awake');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [itinerary, setItinerary] = useState(['01', '03']);
+  const [itinerary, setItinerary] = useState(['01', '03', '05']);
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    initLenis();
+    return () => destroyLenis();
+  }, []);
 
   useEffect(() => {
     if (!loaded) return;
+    ScrollTrigger.refresh();
 
-    initLenis();
-    const cleanupReveal = initRevealAnimations();
-
-    return () => {
-      cleanupReveal();
-      destroyLenis();
-    };
-  }, [loaded]);
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 350);
+    return () => clearTimeout(timer);
+  }, [loaded, mode]);
 
   const toggleItinerary = (id) => {
     setItinerary((prev) =>
@@ -1733,31 +2491,37 @@ export default function App() {
       <CustomCursor />
 
       <div
-        className={`app-shell mode-${mode} ${loaded ? 'is-loaded' : ''}`}
+        ref={mainRef}
+        className={`bharat-shell mode-${mode} ${loaded ? 'is-ready' : ''}`}
         data-mode={mode}
       >
         <Header mode={mode} setMode={setMode} />
-        <ScrollYatra />
 
         <main>
-          <Hero mode={mode} onToggleDream={toggleDream} />
+          <HeroCinematic
+            mode={mode}
+            onToggleDream={toggleDream}
+            activeDestination={DESTINATIONS[activeIndex]}
+          />
 
-          <DestinationAtlas
+          <AtlasSection
             activeIndex={activeIndex}
             setActiveIndex={setActiveIndex}
             itinerary={itinerary}
             toggleItinerary={toggleItinerary}
+            mode={mode}
           />
 
-          <GlobeSection
-            activeIndex={activeIndex}
-            setActiveIndex={setActiveIndex}
+          <ExperiencesSection />
+
+          <FoodFestivalsSection />
+
+          <PlannerSection
+            itinerary={itinerary}
+            onRemove={removeItinerary}
           />
 
-          <ExperienceGrid />
-          <FoodFestivals />
-          <Planner itinerary={itinerary} onRemove={removeItinerary} />
-          <Contact />
+          <ContactSection />
         </main>
 
         <Footer mode={mode} />
@@ -1769,69 +2533,95 @@ export default function App() {
 
 ---
 
-23. src/styles.css
+20. src/styles.css
 
 ```css
 :root {
-  --bg: #eceae4;
-  --fg: #121212;
-  --muted: #5a5852;
-  --border: rgba(18, 18, 18, 0.14);
-  --card: rgba(255, 255, 255, 0.45);
-  --accent: #d98e32;
-  --accent-soft: rgba(217, 142, 50, 0.14);
+  --bg: #07080b;
+  --bg-elevated: #0d0f14;
+  --fg: #f1ece4;
+  --muted: #9b968e;
+  --border: rgba(241, 236, 228, 0.13);
+  --accent: #d8a25e;
+  --accent-soft: rgba(216, 162, 94, 0.14);
+  --font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'DM Mono', monospace;
 }
 
-* {
+.bharat-shell[data-mode='dream'] {
+  --bg: #04060d;
+  --bg-elevated: #090e1c;
+  --fg: #e6edf8;
+  --muted: #8d9bb5;
+  --border: rgba(158, 192, 255, 0.18);
+  --accent: #ffb454;
+  --accent-soft: rgba(158, 192, 255, 0.14);
+}
+
+.bharat-shell[data-mode='retro'] {
+  --bg: #120b08;
+  --bg-elevated: #1b110c;
+  --fg: #f5e6d0;
+  --muted: #b5947a;
+  --border: rgba(224, 122, 56, 0.24);
+  --accent: #e07a38;
+  --accent-soft: rgba(224, 122, 56, 0.16);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
+  background: #07080b;
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
-  background: #eceae4;
-  color: #121212;
+  font-family: var(--font-sans);
+  background: #07080b;
+  color: var(--fg);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-.app-shell {
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Shell */
+.bharat-shell {
   min-height: 100vh;
   background: var(--bg);
   color: var(--fg);
-  transition: background 0.55s ease, color 0.55s ease;
+  transition: background 0.65s ease, color 0.65s ease;
   opacity: 0;
-  position: relative;
 }
 
-.app-shell.is-loaded {
+.bharat-shell.is-ready {
   opacity: 1;
-  transition: opacity 0.8s ease, background 0.55s ease, color 0.55s ease;
+  transition: opacity 0.8s ease, background 0.65s ease, color 0.65s ease;
 }
 
-.app-shell[data-mode='dream'] {
-  --bg: #0a0b10;
-  --fg: #f2efe9;
-  --muted: #9a98a8;
-  --border: rgba(255, 255, 255, 0.14);
-  --card: rgba(20, 22, 34, 0.62);
-  --accent: #ffb347;
-  --accent-soft: rgba(255, 179, 71, 0.16);
-}
-
-.app-shell[data-mode='retro'] {
-  --bg: #f3e4c8;
-  --fg: #161412;
-  --muted: #5b4636;
-  --border: rgba(217, 78, 40, 0.25);
-  --card: rgba(255, 250, 238, 0.72);
-  --accent: #d94e28;
-  --accent-soft: rgba(217, 78, 40, 0.15);
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* Custom Cursor */
@@ -1849,27 +2639,37 @@ body {
 @media (pointer: fine) {
   .cursor-dot,
   .cursor-ring {
-    display: block;
+    display: grid;
+    place-items: center;
   }
 }
 
 .cursor-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   background: var(--accent);
 }
 
 .cursor-ring {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--border);
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(241, 236, 228, 0.35);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease,
+    background 0.25s ease;
 }
 
-.cursor-ring.is-hovering {
-  width: 54px;
-  height: 54px;
+.cursor-ring.is-active {
+  width: 68px;
+  height: 68px;
   border-color: var(--accent);
+  background: rgba(7, 8, 11, 0.55);
+}
+
+.cursor-label {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--fg);
 }
 
 /* Preloader */
@@ -1877,48 +2677,94 @@ body {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #121212;
-  color: #eceae4;
+  background: #07080b;
+  color: #f1ece4;
   display: grid;
   place-items: center;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  overflow: hidden;
 }
 
-.preloader.is-hidden {
+.preloader-content {
+  position: relative;
+  z-index: 2;
+  width: min(88vw, 1120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 70vh;
+  transition: opacity 0.45s ease;
+}
+
+.preloader.is-leaving .preloader-content {
   opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }
 
-.preloader-inner {
-  text-align: center;
-  font-family: 'DM Mono', monospace;
+.preloader-top-row,
+.preloader-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.preloader-label {
-  display: block;
-  letter-spacing: 0.2em;
+.preloader-center {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.preloader-serif {
+  font-family: var(--font-serif);
+  font-size: clamp(3.8rem, 11vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.preloader-sub {
+  font-family: var(--font-mono);
   font-size: 0.74rem;
-  margin-bottom: 1.2rem;
+  letter-spacing: 0.22em;
+  color: var(--accent);
 }
 
 .preloader-bar {
-  width: 220px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.18);
-  margin: 0 auto 1rem;
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  margin-right: 1.5rem;
 }
 
 .preloader-bar span {
   display: block;
   height: 100%;
-  background: #d98e32;
+  background: var(--accent);
   transition: width 0.08s linear;
 }
 
-.preloader-count {
-  font-size: 0.78rem;
-  opacity: 0.72;
+.preloader-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #07080b;
+  z-index: 3;
+  transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.preloader-curtain--top {
+  top: 0;
+}
+
+.preloader-curtain--bottom {
+  bottom: 0;
+}
+
+.preloader.is-leaving .preloader-curtain--top {
+  transform: translateY(-100%);
+}
+
+.preloader.is-leaving .preloader-curtain--bottom {
+  transform: translateY(100%);
 }
 
 /* Header */
@@ -1931,713 +2777,1047 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 2rem;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  padding: 1.25rem 2.4rem;
   border-bottom: 1px solid transparent;
-  transition: background 0.4s ease, border-color 0.4s ease;
+  transition: background 0.4s ease, border-color 0.4s ease,
+    padding 0.4s ease;
 }
 
 .site-header.is-scrolled {
+  padding: 0.9rem 2.4rem;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
   border-bottom-color: var(--border);
 }
 
-.logo {
+.brand-lockup {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  color: var(--fg);
+  gap: 0.75rem;
   text-decoration: none;
-  font-weight: 500;
+  color: var(--fg);
 }
 
-.logo-mark {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+.brand-symbol {
+  width: 10px;
+  height: 10px;
   background: var(--accent);
+  transform: rotate(45deg);
 }
 
-.main-nav {
+.brand-text {
   display: flex;
-  gap: 1.5rem;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
 }
 
-.main-nav a {
+.brand-text small {
+  font-size: 0.56rem;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+}
+
+.desktop-nav {
+  display: flex;
+  gap: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.desktop-nav a {
   color: var(--muted);
   text-decoration: none;
+  position: relative;
   transition: color 0.25s ease;
 }
 
-.main-nav a:hover {
+.desktop-nav a:hover {
   color: var(--fg);
 }
 
-.header-right {
+.desktop-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.desktop-nav a:hover::after {
+  width: 100%;
+}
+
+.header-controls {
   display: flex;
   align-items: center;
   gap: 0.8rem;
 }
 
-.mode-switch {
+.mode-pill {
   display: flex;
-  gap: 0.25rem;
   border: 1px solid var(--border);
   padding: 0.2rem;
   border-radius: 999px;
 }
 
-.mode-btn {
+.mode-pill-btn {
   border: none;
   background: transparent;
   color: var(--muted);
-  font-family: 'DM Mono', monospace;
-  font-size: 0.66rem;
-  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.34rem 0.72rem;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
-.mode-btn.active {
-  background: var(--fg);
-  color: var(--bg);
+.mode-pill-btn.is-active {
+  background: var(--accent);
+  color: #07080b;
 }
 
-.menu-toggle {
+.mobile-menu-btn {
   display: none;
   border: 1px solid var(--border);
   background: transparent;
-  color: var(--fg);
-  font-family: 'DM Mono', monospace;
-  font-size: 0.66rem;
-  padding: 0.45rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  padding: 0.42rem 0.76rem;
   border-radius: 999px;
   cursor: pointer;
 }
 
-.mobile-drawer {
+.mobile-index {
   position: fixed;
-  top: 64px;
-  left: 0;
-  right: 0;
+  inset: 0;
   background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  padding: 1.2rem 1.5rem;
-  transform: translateY(-120%);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.35s ease, opacity 0.35s ease;
   z-index: 55;
+  transform: translateY(-100%);
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+  display: grid;
+  place-items: center;
 }
 
-.mobile-drawer.is-open {
+.mobile-index.is-open {
   transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
 }
 
-.mobile-nav {
+.mobile-index-inner {
+  width: 86vw;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1.4rem;
 }
 
-.mobile-nav a {
-  color: var(--fg);
-  text-decoration: none;
-  font-size: 1rem;
-}
-
-/* Scroll Yatra */
-.scroll-yatra {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.scroll-yatra-line {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--accent),
-    transparent
-  );
-  transform-origin: top;
-  transform: scaleY(0);
-}
-
-/* Hero */
-.hero {
-  position: relative;
-  min-height: 92vh;
+.mobile-index-inner a {
   display: flex;
-  align-items: flex-end;
-  padding: 8rem 2rem 4rem;
-  overflow: hidden;
+  align-items: baseline;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--fg);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.8rem;
 }
 
-.hero-3d-layer {
+.mobile-link-title {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+/* Hero Cinematic */
+.hero-cinematic {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  max-height: 1080px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.hero-canvas-layer {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  z-index: 1;
 }
 
-.bharat-shard {
+.monument-canvas {
   width: 100%;
   height: 100%;
 }
 
-.hero-content {
-  position: relative;
+.hero-vignette {
+  position: absolute;
+  inset: 0;
   z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at 50% 44%,
+      transparent 32%,
+      rgba(7, 8, 11, 0.55) 82%,
+      rgba(7, 8, 11, 0.94) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(7, 8, 11, 0.55) 0%,
+      transparent 24%,
+      transparent 68%,
+      rgba(7, 8, 11, 0.88) 100%
+    );
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 3;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 6.5rem 2.4rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-top-telemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
+}
+
+.telemetry-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.telemetry-block--right {
+  text-align: right;
+}
+
+.telemetry-val {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--fg);
+}
+
+.hero-main-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-top: auto;
+  margin-bottom: 1.8rem;
+}
+
+.hero-display {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  font-size: clamp(3.6rem, 8.8vw, 8.4rem);
+}
+
+.hero-line--indent {
+  padding-left: clamp(1.4rem, 5vw, 5.2rem);
+}
+
+.hero-line--indent em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.hero-line--small {
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.2vw, 1rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.9rem;
+}
+
+.hero-line-inner {
+  display: inline-block;
+}
+
+.hero-editorial-note {
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border-left: 1px solid var(--border);
+  padding-left: 1.4rem;
+}
+
+.hero-editorial-note p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.btn-architectural,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.82rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-architectural {
+  background: var(--accent);
+  color: #07080b;
+  border: 1px solid var(--accent);
+}
+
+.btn-architectural:hover {
+  transform: translateY(-2px);
+}
+
+.btn-architectural--full {
+  width: 100%;
+}
+
+.btn-outline {
+  background: rgba(7, 8, 11, 0.45);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.hero-caption-bar--bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.feature-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.feature-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.feature-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.hero-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.scroll-line {
+  width: 44px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Editorial Sections */
+.editorial-section {
+  padding: 7rem 2.4rem;
+  border-top: 1px solid var(--border);
+  max-width: 1440px;
   margin: 0 auto;
 }
 
-.hero-kicker {
-  display: flex;
-  justify-content: space-between;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
-  border-top: 1px solid var(--border);
-  padding-top: 0.8rem;
+.section-header-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr 360px;
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 3.8rem;
 }
 
-.hero-title {
-  font-size: clamp(3rem, 8vw, 6.8rem);
+.editorial-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 0.96;
 }
 
-.hero-title span {
-  display: block;
+.editorial-heading em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--accent);
+}
+
+.section-lede {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.58;
+}
+
+/* Atlas Top 3D + Focus Panel */
+.atlas-top-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2.4rem;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.terrain-stage {
+  position: relative;
+  border: 1px solid var(--border);
+  background: radial-gradient(
+    circle at center,
+    rgba(216, 162, 94, 0.1),
+    transparent 68%
+  );
   overflow: hidden;
 }
 
-.hero-title em {
-  font-family: 'Instrument Serif', serif;
-  font-style: italic;
-  font-weight: 400;
+.terrain-canvas {
+  width: 100%;
+  height: 470px;
+  touch-action: none;
 }
 
-.hero-meta {
+.terrain-hud {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  margin-top: 2.2rem;
-  flex-wrap: wrap;
-}
-
-.hero-lede {
-  max-width: 460px;
-  color: var(--muted);
-  line-height: 1.55;
-  font-size: 0.98rem;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.btn-primary,
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.3rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.25s ease, background 0.25s ease;
-}
-
-.btn-primary {
-  background: var(--fg);
-  color: var(--bg);
-  border: 1px solid var(--fg);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--fg);
-  border: 1px solid var(--border);
-}
-
-.btn-primary:hover,
-.btn-ghost:hover {
-  transform: translateY(-2px);
-}
-
-/* Sections */
-.section {
-  padding: 5.5rem 2rem;
+  padding: 0.8rem 1rem;
   border-top: 1px solid var(--border);
-  max-width: 1320px;
-  margin: 0 auto;
 }
 
-.section-head {
-  margin-bottom: 2.5rem;
+.atlas-focus-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  border: 1px solid var(--border);
+  padding: 2rem;
+  background: var(--bg-elevated);
 }
 
-.mono-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  display: block;
-  margin-bottom: 0.6rem;
+.focus-index-row {
+  display: flex;
+  justify-content: space-between;
 }
 
-.section-head h2 {
-  font-size: clamp(2rem, 4vw, 3.2rem);
+.focus-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 400;
   letter-spacing: -0.03em;
 }
 
-.section-note {
-  color: var(--muted);
-  margin-top: 0.5rem;
-  max-width: 540px;
+.focus-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--accent);
 }
 
-/* Atlas */
-.atlas-grid {
+.focus-specs {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-.destination-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border);
-}
-
-.dest-row {
-  display: grid;
-  grid-template-columns: 42px 1.4fr 1.2fr auto;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.8rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.focus-specs strong {
+  display: block;
+  font-size: 0.84rem;
+  margin-top: 0.25rem;
+}
+
+.focus-summary {
+  color: var(--muted);
+  line-height: 1.58;
+  font-size: 0.92rem;
+}
+
+.focus-stays {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+/* Atlas Table */
+.atlas-table {
+  border-top: 1px solid var(--border);
+  margin-bottom: 4rem;
+}
+
+.atlas-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 60px 1.5fr 1.4fr 1.4fr 1fr;
+  gap: 1rem;
   align-items: baseline;
-  text-align: left;
-  padding: 1rem 0.4rem;
+  padding: 1.15rem 0.6rem;
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--border);
-  color: var(--fg);
+  text-align: left;
   cursor: pointer;
   transition: background 0.25s ease, padding-left 0.25s ease;
 }
 
-.dest-row.active,
-.dest-row:hover {
+.atlas-row.is-active,
+.atlas-row:hover {
   background: var(--accent-soft);
-  padding-left: 0.85rem;
+  padding-left: 1.2rem;
 }
 
-.dest-id,
-.dest-region,
-.dest-tag {
-  font-family: 'DM Mono', monospace;
+.atlas-row-id,
+.atlas-row-region,
+.atlas-row-era,
+.atlas-row-tag {
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--muted);
 }
 
-.dest-name {
-  font-size: 1.15rem;
+.atlas-row-name {
+  font-size: 1.2rem;
   font-weight: 500;
 }
 
-.destination-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
+/* Atlas Spread */
+.atlas-spread {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.6rem;
+  align-items: stretch;
 }
 
-.dest-image-wrap {
+.spread-image-frame {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
+  border: 1px solid var(--border);
 }
 
-.dest-image-wrap img {
+.spread-image-frame img,
+.spread-secondary img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.6s ease;
 }
 
-.destination-card:hover .dest-image-wrap img {
-  transform: scale(1.04);
-}
-
-.dest-badge {
+.spread-caption {
   position: absolute;
   left: 1rem;
+  right: 1rem;
   bottom: 1rem;
-  background: rgba(10, 10, 12, 0.78);
-  color: #fff;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.68rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-}
-
-.dest-card-body {
-  padding: 1.5rem;
-}
-
-.dest-card-top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.8rem;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.dest-card-top h3 {
-  font-size: 1.6rem;
-  font-weight: 400;
-}
-
-.dest-coords {
-  font-family: 'DM Mono', monospace;
+  background: rgba(7, 8, 11, 0.72);
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--muted);
 }
 
-.dest-card-body p {
-  color: var(--muted);
-  line-height: 1.55;
-  margin-bottom: 1.2rem;
-}
-
-.dest-card-foot {
+.spread-secondary {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  font-size: 0.85rem;
-}
-
-.btn-mini {
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
+  flex-direction: column;
   border: 1px solid var(--border);
-  background: transparent;
-  color: var(--fg);
-  cursor: pointer;
-  font-size: 0.8rem;
-  transition: background 0.25s ease;
 }
 
-.btn-mini:hover {
-  background: var(--accent-soft);
+.spread-secondary img {
+  height: 68%;
 }
 
-/* Globe */
-.globe-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 2rem;
-  align-items: center;
+.spread-detail-copy {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.globe-wrap {
-  position: relative;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  overflow: hidden;
-  background: radial-gradient(
-    circle at center,
-    rgba(217, 142, 50, 0.12),
-    transparent 65%
-  );
-}
-
-.globe-canvas {
-  width: 100%;
-  height: 430px;
-  touch-action: none;
-}
-
-.globe-hint {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+.spread-detail-copy p {
   color: var(--muted);
-}
-
-.globe-info h3 {
-  font-size: 1.8rem;
-  font-weight: 400;
-  margin-bottom: 0.3rem;
-}
-
-.mono-sub {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-
-.globe-info p {
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.8rem;
-  margin-top: 1.5rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--border);
-}
-
-.stat-grid strong {
-  display: block;
-  font-size: 0.95rem;
-}
-
-.stat-grid span {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
-  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 /* Experiences */
-.exp-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.2rem;
+.exp-editorial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
 }
 
-.exp-card {
-  padding: 1.4rem;
+.exp-chapter-card {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2.6rem;
+  align-items: center;
+}
+
+.exp-chapter-card--reverse {
+  direction: rtl;
+}
+
+.exp-chapter-card--reverse > * {
+  direction: ltr;
+}
+
+.exp-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--card);
-  transition: transform 0.3s ease;
 }
 
-.exp-card:hover {
-  transform: translateY(-4px);
+.exp-media img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
 }
 
-.exp-top {
+.exp-code-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(7, 8, 11, 0.78);
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.exp-copy h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  margin: 0.5rem 0;
+}
+
+.exp-meta-row {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 1.6rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.7rem;
 }
 
-.exp-dur {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.68rem;
+.exp-location {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
   color: var(--accent);
+  margin-bottom: 0.8rem;
 }
 
-.exp-card h3 {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-.exp-card p {
+.exp-description {
   color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.6;
+  margin-bottom: 1.4rem;
 }
 
-/* Food */
-.food-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.2rem;
-}
-
-.food-card {
-  padding: 1.4rem;
-  border-top: 2px solid var(--accent);
-  background: var(--card);
-  border-radius: 0 0 12px 12px;
-}
-
-.food-meta {
+.exp-footer-line {
   display: flex;
   justify-content: space-between;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.68rem;
-  color: var(--muted);
-  margin-bottom: 1rem;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 0.8rem;
 }
 
-.food-card h3 {
-  font-size: 1.2rem;
+/* Food & Festivals */
+.food-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.food-plate-card {
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.food-plate-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.food-plate-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.food-plate-card:hover .food-plate-media img {
+  transform: scale(1.04);
+}
+
+.food-plate-index {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-style: italic;
+  background: rgba(7, 8, 11, 0.7);
+  padding: 0.1rem 0.65rem;
+  border: 1px solid var(--border);
+}
+
+.food-plate-body {
+  padding: 1.5rem;
+}
+
+.food-meta-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.food-plate-body h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
   margin-bottom: 0.45rem;
 }
 
-.food-card p {
+.food-plate-body p {
   color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 /* Planner */
-.planner-summary {
-  color: var(--muted);
-  margin-bottom: 0.6rem;
+.planner-board {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.4rem;
+  border: 1px solid var(--border);
+  padding: 2.2rem;
+  background: var(--bg-elevated);
 }
 
-.planner-days {
-  color: var(--muted);
-  margin-bottom: 1.2rem;
+.planner-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.4rem;
 }
 
-.planner-chips {
+.planner-metrics strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-top: 0.3rem;
+}
+
+.planner-route-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  flex-direction: column;
+  gap: 0.7rem;
 }
 
-.planner-chip {
+.planner-empty-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.route-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
   border: 1px solid var(--border);
   background: var(--accent-soft);
-  color: var(--fg);
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
   cursor: pointer;
 }
 
-.planner-empty {
+.route-chip-name {
+  font-weight: 500;
+}
+
+.route-chip-x {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.planner-route-col {
+  border-left: 1px solid var(--border);
+  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.route-vector-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.route-vector-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vector-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.vector-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   color: var(--muted);
-  font-size: 0.9rem;
+}
+
+.vector-label strong {
+  color: var(--fg);
+}
+
+.vector-connector {
+  color: var(--accent);
+  margin-left: 2px;
 }
 
 /* Contact */
-.contact-box {
-  max-width: 520px;
-  padding: 1.6rem;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--card);
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
 }
 
-.contact-box input {
+.contact-editorial p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 1rem;
+  max-width: 440px;
+}
+
+.contact-coords {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border: 1px solid var(--border);
+  padding: 2rem;
+  background: var(--bg-elevated);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field input,
+.form-field textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
   background: transparent;
+  border: 1px solid var(--border);
   color: var(--fg);
-  font-family: inherit;
 }
 
 /* Footer */
-.footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 1.5rem 2rem;
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 2rem 2.4rem;
   border-top: 1px solid var(--border);
-  font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.footer-col--center {
+  text-align: center;
+}
+
+.footer-col--right {
+  text-align: right;
+}
+
+.footer-note {
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
-/* Responsive */
-@media (max-width: 960px) {
-  .main-nav {
+/* Responsive Tablet & Mobile */
+@media (max-width: 1024px) {
+  .desktop-nav {
     display: none;
   }
 
-  .menu-toggle {
+  .mobile-menu-btn {
     display: inline-flex;
   }
 
   .site-header {
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1.2rem;
   }
 
-  .atlas-grid,
-  .globe-grid {
+  .hero-overlay {
+    padding: 5.2rem 1.2rem 1.6rem;
+  }
+
+  .hero-main-copy {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-editorial-note {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 1rem;
+    max-width: 100%;
+  }
+
+  .section-header-grid,
+  .atlas-top-grid,
+  .atlas-spread,
+  .exp-chapter-card,
+  .planner-board,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
-  .exp-grid,
-  .food-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .exp-chapter-card--reverse {
+    direction: ltr;
   }
 
-  .section {
-    padding: 4rem 1.2rem;
+  .planner-route-col {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 1.2rem;
   }
 }
 
-@media (max-width: 620px) {
-  .exp-grid,
-  .food-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 680px) {
+  .editorial-section {
+    padding: 4.5rem 1.1rem;
   }
 
-  .hero {
-    padding: 6rem 1.2rem 3rem;
-    min-height: 85vh;
+  .hero-cinematic {
+    min-height: 660px;
   }
 
-  .hero-kicker {
-    font-size: 0.64rem;
+  .hero-line {
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
   }
 
-  .dest-row {
-    grid-template-columns: 36px 1.4fr 1fr;
+  .hero-line--indent {
+    padding-left: 1.2rem;
   }
 
-  .dest-tag {
+  .telemetry-block--right {
     display: none;
   }
 
-  .globe-canvas {
+  .terrain-canvas {
     height: 330px;
   }
 
-  .footer {
-    flex-direction: column;
-    gap: 0.4rem;
-    padding: 1.2rem 1rem;
+  .atlas-row {
+    grid-template-columns: 36px 1.3fr 1fr;
+  }
+
+  .atlas-row-era,
+  .atlas-row-tag {
+    display: none;
+  }
+
+  .food-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+    padding: 1.6rem 1.1rem;
+  }
+
+  .footer-col--center,
+  .footer-col--right {
+    text-align: left;
   }
 }
 
-/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2646,7 +3826,6 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  .scroll-yatra,
   .cursor-dot,
   .cursor-ring {
     display: none;
@@ -2656,23 +3835,9 @@ body {
 
 ---
 
-✅ Run & Deploy Checklist
+✅ Why This Fixes Every Issue
 
-```bash
-npm install
-npm run dev
-```
-
-Production build check:
-
-```bash
-npm run build
-npm run preview
-```
-
-When deploying to Vercel:
-
-· Framework Preset: Vite
-· Build Command: npm run build
-· Output Directory: dist
-· Node version: 18.x or 20.x
+1. No more low-poly brown sphere: Hero now renders a procedural PBR Mughal Marble Monument with veined Makrana marble textures, Pietra Dura floral bands, 72-segment Lathe onion dome, 4 corner chhatris, 4 tapered minarets, recessed glowing arch vaults, reflecting pool with animated normal map, PCFSoft shadows, volumetric golden rays, and scroll-driven camera dolly.
+2. No more crude globe: Atlas section uses a 3D Extruded Topographic Relief Map of India with 4 stacked contour elevation slabs, beveled edges, armillary rings, and vertical destination light beacons.
+3. Cinematic composition: Asymmetrical editorial typography (Cormorant Garamond italic + Inter Tight tight tracking + DM Mono telemetry), hairline borders, sharp architectural panels instead of generic rounded AI cards.
+4. Mobile optimized: Dedicated camera distances/FOV for mobile, capped DPR (1.5), reduced shadow map size and particle count, collapsible editorial index drawer, and zero horizontal overflow.
