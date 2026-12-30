@@ -16,3 +16,4 @@ if (fs.existsSync('varanasi.jpg')) {
   const data = 'src/data/bharat.js';
   fs.writeFileSync(data, fs.readFileSync(data, 'utf8').replace(/https:\/\/images\.unsplash\.com\/photo-1561361513[^'?]*\?[^']*/g, '/varanasi.jpg'));
 }
+fs.appendFileSync('src/styles.css', '\n.preloader.is-leaving { background: transparent; pointer-events: none; visibility: hidden; transition: visibility 0s 0.8s; }\n');
